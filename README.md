@@ -39,6 +39,8 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 
 装完重启 `dsh --profile web`。皮肤只覆盖 Web，终端那边不受影响。
 
+要求：DSH `0.2.2-rc.3` 及以上、Node `>= 20`（拆包时 `engines` 会拦不满足的版本；在 `0.2.2-rc.5` 上验证）。
+
 ## 界面里多出来什么
 
 深色像洞穴，浅色像平原。126 个主题 token 全部重写，圆角一律归零，

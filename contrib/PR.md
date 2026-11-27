@@ -16,7 +16,7 @@ git checkout -b add/mc-harness-ui
 
 # 2. 只加这一个文件（内容就是本目录的 awesome-dsh-plugin.yml）
 cp ../mc-harness-ui/contrib/awesome-dsh-plugin.yml \
-   data/plugins/CollinsLiu615__mc-harness-ui.yml
+   data/plugins/CollinsLiu615__mc-harness-ui.yml   # 文件名必须等于 url 推出的 slug
 
 # 3. 提交
 git add data/plugins/CollinsLiu615__mc-harness-ui.yml
