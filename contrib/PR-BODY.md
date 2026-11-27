@@ -3,8 +3,8 @@ Adds `CollinsLiu615/mc-harness-ui` under **Themes & Appearance** (`category: the
 One file: `data/plugins/CollinsLiu615__mc-harness-ui.yml`.
 
 **What it is.** A client skin plugin for the Web UI, installed with
-`dsh plugin --profile web add dsh-plugin-mc-harness-ui` (also on npm as
-`dsh-plugin-mc-harness-ui@0.3.26`). It declares `dsh.bundle` + `dsh.client` and ships a
+`dsh plugin --profile web add dsh-plugin-mc-harness-ui` (also published on npm as
+`dsh-plugin-mc-harness-ui`). It declares `dsh.bundle` + `dsh.client` and ships a
 `cordis.patch.yml`, so `dsh plugin add` handles it directly — no build step for users.
 
 **Claims in the description, all checkable in the repo:**

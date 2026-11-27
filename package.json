@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-mc-harness-ui",
-  "version": "0.3.26",
+  "version": "0.3.27",
   "description": "Minecraft material skin for DeepSeek Harness: block-world palette, 2px edges, pixel fonts, a HUD strip and ore-shaped reasoning levels.",
   "type": "module",
   "exports": {
