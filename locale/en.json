@@ -2,5 +2,9 @@
   "hud.survival": "Survival",
   "hud.hearts": "Connection healthy",
   "detail.name": "Minecraft material skin",
-  "detail.summary": "Turns Harness into a block-world interface: cave and plains palettes, square corners, hard shadows, grass-block marks and a HUD strip."
+  "detail.summary": "Turns Harness into a block-world interface: cave and plains palettes, square corners, hard shadows, grass-block marks and a HUD strip.",
+  "meta": {
+    "title": "Minecraft skin",
+    "description": "Block-world palette, pixel fonts, chests and tools in the sidebar, a HUD status bar whose game mode follows the permission preset, and ore-shaped reasoning levels."
+  }
 }
