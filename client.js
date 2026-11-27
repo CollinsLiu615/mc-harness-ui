@@ -900,17 +900,6 @@ window.__ModuleLoader__.load({
         })();
 
         /* 3. decorations — each in a seat that already allocates space */
-        /** A session's live permission projection, or null when it has none. */
-        const permissionFace = (sessionId) => {
-          try {
-            const binding = ctx.sessions && sessionId ? ctx.sessions.binding(sessionId) : undefined;
-            const projections = binding && binding.session && binding.session.projections;
-            return projections && projections.faceOf ? projections.faceOf('permissions') : null;
-          } catch (error) {
-            return null;
-          }
-        };
-
         const seats = [
           /* single slots: priority 10 outranks the shipped 0 so the grass
              block takes the cell; the surrounding controls stay shipped */
@@ -919,11 +908,6 @@ window.__ModuleLoader__.load({
           ['conversation.hero.brand.mark', 'mc-skin-hero-mark', () => HeroMark,
             { name: 'conversation.hero.brand.mark', priority: 10 }],
           /* an empty frame seat: the field the skin's HUD lives in */
-          /* the seat is frame-scoped, so the permission reader is closed over
-             instead of arriving as an injected hook */
-          ['shell.bottom', 'mc-skin-statusbar',
-            () => (props) => h(StatusBar, Object.assign({}, props, { permissionFace })),
-            { name: 'shell.bottom', priority: 10 }],
           /* the hotbar under the input: hearts and an XP rail, inert */
           ['conversation.composer.dock', 'mc-skin-hud', () => Hud,
             { name: 'conversation.composer.dock', id: 'mc-skin-hud', order: 90 }],
@@ -952,6 +936,29 @@ window.__ModuleLoader__.load({
           });
         } catch (error) {
           console.warn('[mc-harness-ui] ore ladder skipped', error);
+        }
+
+        /* The status bar is frame-scoped but its badge belongs to the current
+           session, so it rides on the sessions service instead of a hook. A
+           host without that service simply keeps the bar without a badge. */
+        try {
+          ctx.inject(['slots', 'sessions'], (scope) => {
+            const permissionFace = (sessionId) => {
+              try {
+                const binding = sessionId ? scope.sessions.binding(sessionId) : undefined;
+                const projections = binding && binding.session && binding.session.projections;
+                return projections && projections.faceOf ? projections.faceOf('permissions') : null;
+              } catch (error) {
+                return null;
+              }
+            };
+            scope.slots.inject('shell.bottom', () => scope.slots.register(
+              { name: 'shell.bottom', priority: 10 },
+              (props) => h(StatusBar, Object.assign({}, props, { permissionFace })),
+            ));
+          });
+        } catch (error) {
+          console.warn('[mc-harness-ui] status bar skipped', error);
         }
 
         seats.forEach(([seat, id, make, registration]) => {

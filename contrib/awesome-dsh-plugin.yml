@@ -1,0 +1,7 @@
+url: https://github.com/CollinsLiu615/mc-harness-ui
+name: CollinsLiu615/mc-harness-ui
+category: theme
+description:
+  en: Minecraft material skin for DeepSeek Harness — cave and plains palettes, 2px black edges, inset bevels, hard offset shadows, inlined pixel fonts, a HUD strip with a permission-driven game-mode badge, and reasoning effort read as seven ores.
+  zh: 把 DeepSeek Harness 换成方块世界的材质皮肤：洞穴与平原两套色板、2px 黑边与内嵌斜面、硬偏移投影、内联像素字体、带权限游戏模式徽章的 HUD 条，以及用七种矿物表示的推理强度。
+icon: https://raw.githubusercontent.com/CollinsLiu615/mc-harness-ui/main/assets/icon-180.png
