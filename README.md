@@ -4,10 +4,10 @@
 > 它不是一张效果图，是一支能装的客户端插件：色板、字体、每个装饰都走 DSH 自己的扩展点，
 > **装上是皮肤，卸掉是原样。**
 
-![version](https://img.shields.io/badge/version-0.3.25-7bd15c)
-![license](https://img.shields.io/badge/license-MIT-7bd15c)
-![dsh](https://img.shields.io/badge/dsh-client--plugin-web-f6c445)
-![platform](https://img.shields.io/badge/platform-DeepSeek%20Harness%20Web-3fd9c8)
+![version](https://img.shields.io/github/v/tag/CollinsLiu615/mc-harness-ui?label=version&color=7bd15c)
+![license](https://img.shields.io/github/license/CollinsLiu615/mc-harness-ui?color=7bd15c)
+![dsh client plugin](https://img.shields.io/badge/dsh_client_plugin-web-3fd9c8)
+![platform](https://img.shields.io/badge/platform-DeepSeek%20Harness%20Web-f6c445)
 
 ![新会话页](docs/app-hero.png)
 
