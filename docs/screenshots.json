@@ -1,5 +1,14 @@
 [
-  { "src": "docs/app-hero.png", "title": "New session: grass brand mark, framed composer, HUD strip" },
-  { "src": "docs/app-chat.png", "title": "Conversation: wooden bubbles, stone tool cards, pixel grid" },
-  { "src": "docs/app-model-menu.png", "title": "Reasoning effort read as ore quality" }
+  {
+    "src": "docs/app-hero.png",
+    "title": "New session: grass brand mark, chests for projects, a tool per task"
+  },
+  {
+    "src": "docs/app-chat.png",
+    "title": "Conversation: wooden bubbles, stone tool cards, hearts and the EXP context track"
+  },
+  {
+    "src": "docs/app-model-menu.png",
+    "title": "Reasoning effort read as ore quality"
+  }
 ]
