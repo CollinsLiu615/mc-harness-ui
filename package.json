@@ -15,10 +15,17 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "assets",
-    "docs",
+    "assets/skin.css",
+    "assets/fonts/*.woff2",
+    "assets/fonts/OFL-*.txt",
+    "assets/icon-180.png",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY.md",
+    "docs/*.png",
+    "docs/*.md",
+    "docs/screenshots.json"
   ],
   "dsh": {
     "bundle": {
