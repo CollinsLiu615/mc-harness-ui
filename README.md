@@ -44,7 +44,7 @@ dsh plugin --profile web remove @local/mc-harness-ui
 | `sidebar.brand.mark`（单格，priority 10） | 16×16 草方块，逐像素 `<rect>` 拼出 |
 | `conversation.hero.brand.mark`（单格） | 44px 草方块，带硬投影 |
 | `shell.bottom`（单格，priority 10） | 全宽 HUD 条：草方块 + DEEPSEEK HARNESS + ↑游戏模式徽章 + 世界/会话/运行中 + 十颗心 |
-| `sidebar.session.row.leading`（列表，order 5） | 每个会话行一颗 16px 方块，按所属世界染色（草/石/金/钻/土/紫水晶）；行处于活动状态时官方状态点优先，它自动让位 |
+| `sidebar.session.row.leading`（列表，order 5） | 每个会话（任务）戴一件工具：钻石镐 / 铁镐 / 金镐 / 钻石斧 / 铁锹 / 钻石剑，按所属工作区轮换；**任务正在运行时工具会左右锤击**（`steps()` 离散动画，`prefers-reduced-motion` 下停止）；行处于活动状态时官方状态点优先，它自动让位 |
 | `conversation.composer.dock`（列表，order 90） | 输入框下的 hotbar，`pointer-events: none`，不抢点击 |
 | `conversation.input.model.options`（列表，order 20） | 模型菜单里的推理强度，用矿物表示（见下） |
 
@@ -107,6 +107,10 @@ node build.mjs                   # 把 7 张 16×16 贴图内联进 client.js
 ```
 
 `assets/items/` 在 `.gitignore` 里，详见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+
+工具（镐/斧/锹/剑）同样来自这几张原版 16×16 贴图；箱子没有对应的原版文件——
+Minecraft 的箱子是 3D 实体模型（`textures/entity/chest/normal.png` 是拆开的六个面），
+没有 16×16 图标，所以箱子是手绘的，但木色取自那份贴图（`#a07020` / `#c08a2e`）。
 
 ## 已知边界
 

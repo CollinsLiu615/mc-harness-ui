@@ -30,10 +30,17 @@ const ITEM_NAMES = [
   'coal', 'iron_ingot', 'gold_ingot', 'redstone',
   'lapis_lazuli', 'diamond', 'netherite_ingot',
 ];
+/* A task is a conversation, and it wears a tool. */
+const TOOL_NAMES = [
+  'diamond_pickaxe', 'iron_pickaxe', 'golden_pickaxe',
+  'diamond_axe', 'iron_shovel', 'diamond_sword',
+];
 /* `--public` forces the hand-drawn art: that is the shape the published bundle
    is committed in, so no Mojang texture data ever lands in the repository. */
 const PUBLIC = process.argv.includes('--public');
-const ITEMS = PUBLIC ? [] : ITEM_NAMES.filter((name) => existsSync(resolve(here, 'assets/items/' + name + '.png')));
+const present = (name) => !PUBLIC && existsSync(resolve(here, 'assets/items/' + name + '.png'));
+const ITEMS = ITEM_NAMES.filter(present);
+const TOOLS = TOOL_NAMES.filter(present);
 
 const fontCss = `@font-face{font-family:"Ark Pixel";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${latin}) format("woff2");unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+2190-21FF,U+25A0-25FF;}
 @font-face{font-family:"Ark Pixel";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${zh}) format("woff2");unicode-range:U+2E80-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;}
@@ -57,6 +64,10 @@ const block = [
   '    /** Vanilla item sprites, inlined: the asset route serves images only. */',
   '    const ITEMS = {',
   ...ITEMS.map((name) => '      ' + name + ': "data:image/png;base64,' + b64('assets/items/' + name + '.png') + '",'),
+  '    };',
+  '',
+  '    const TOOLS = {',
+  ...TOOLS.map((name) => '      ' + name + ': "data:image/png;base64,' + b64('assets/items/' + name + '.png') + '",'),
   '    };',
   '',
   '    /** Mount the faces and the materials sheet; the disposer takes them out. */',
@@ -83,5 +94,5 @@ writeFileSync(clientPath, next);
 console.log(
   `client.js  ${(next.length / 1024).toFixed(0)} KB  (css ${(css.length / 1024).toFixed(1)} KB, fonts ${(
     (latin.length + zh.length + press.length) / 1024
-  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7)`,
+  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/6)`,
 );

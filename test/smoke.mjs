@@ -263,7 +263,8 @@ for (const seat of seatsByName.values()) {
   const markup = renderToStaticMarkup(React.createElement(seat.Component, props));
   check(typeof markup === 'string' && markup.length > 0, `renders markup in ${seat.seat}`, markup.slice(0, 60));
   check(markup.includes('<svg') || markup.includes('data:image/png'), `renders artwork in ${seat.seat}`);
-  check(markup.includes('shape-rendering="crispEdges"'), `pixel crispness in ${seat.seat}`);
+  check(markup.includes('shape-rendering="crispEdges"') || markup.includes('image-rendering:pixelated'),
+    `pixel crispness in ${seat.seat}`);
 }
 
 /* the status bar must report real numbers, not decoration */
@@ -361,8 +362,17 @@ check(hudMarkup.includes('aria-hidden="true"'), 'HUD is hidden from assistive te
 const row = seatsByName.get('sidebar.session.row.leading');
 const rowW1 = renderToStaticMarkup(React.createElement(row.Component, { sessionId: 's1', ...fakeWorkspaces }));
 const rowW2 = renderToStaticMarkup(React.createElement(row.Component, { sessionId: 's2', ...fakeWorkspaces }));
-check(rowW1 !== rowW2, 'two worlds get two different blocks');
-check((rowW1.match(/fill="#[0-9a-f]{6}"/gi) || []).length > 10, 'row block is pixel art');
+check(rowW1 !== rowW2, 'two worlds get two different tools');
+check(rowW1.includes('mc-tool'), 'the task wears a tool');
+check(!rowW1.includes('mc-tool-swing'), 'a resting task does not swing');
+
+/* a running task swings its tool */
+const runningRow = renderToStaticMarkup(React.createElement(row.Component, {
+  sessionId: 's1',
+  ...fakeWorkspaces,
+  useSessions: (selector) => selector({ byId: { s1: { running: true } } }),
+}));
+check(runningRow.includes('mc-tool-swing'), 'a running task swings its tool');
 check(row?.registration?.id === 'mc-skin-row-block', 'row mark registration id', row?.registration?.id);
 
 /* ── report ──────────────────────────────────────────────────────── */

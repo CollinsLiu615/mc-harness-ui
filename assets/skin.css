@@ -710,3 +710,38 @@ body:not([data-ds-dark-theme]) {
   background-size: 18px 18px;
   image-rendering: pixelated;
 }
+
+/* A task's tool sits in the row like a held item; while the task runs it swings
+   left and right, the way you work a block. Discrete steps keep it pixel-art. */
+/* an inventory slot behind the tool, so a 16px item reads at row size */
+.mc-tool {
+  transform-origin: 65% 70%;
+  will-change: transform;
+  background: var(--mc-slot, rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 0 0 1px var(--mc-edge, #0b0f0a), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+}
+
+.mc-tool-swing {
+  animation: mc-hammer 1.6s steps(1, end) infinite;
+}
+
+@keyframes mc-hammer {
+  0%,
+  100% { transform: rotate(0deg); }
+  8% { transform: rotate(-26deg); }
+  16% { transform: rotate(14deg) translateY(-1px); }
+  24% { transform: rotate(0deg); }
+  32% { transform: rotate(-26deg); }
+  40% { transform: rotate(14deg) translateY(-1px); }
+  48% { transform: rotate(0deg); }
+  56% { transform: rotate(-26deg); }
+  64% { transform: rotate(14deg) translateY(-1px); }
+  72% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-tool-swing {
+    animation: none;
+  }
+}
