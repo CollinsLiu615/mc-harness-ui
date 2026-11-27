@@ -130,6 +130,7 @@ node build.mjs                   # 把矿物和工具贴图内联进 client.js
 node build.mjs          # 把 assets/skin.css 和字体 base64 写进 client.js 的 BUILD 块
 node build.mjs --public # 同上，但强制手绘图标（发布出去的形态）
 node test/smoke.mjs     # 离线自检：用真 React 渲出六个装饰再断言
+scripts/release.sh "这次改了什么"   # bump + 打 tag + 推 GitHub + 发 npm，一条命令
 ```
 
 `client.js` 是手写的插件源码；`build.mjs` 只负责 `/* BUILD:BEGIN … */ … /* BUILD:END */`

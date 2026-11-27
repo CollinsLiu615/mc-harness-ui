@@ -141,6 +141,7 @@ edges vanish, nothing crashes. Follow the new hashes and it comes back.
 node build.mjs          # inline assets/skin.css and the base64 fonts into the BUILD block of client.js
 node build.mjs --public # same, but force the hand-drawn icons (the shape that gets published)
 node test/smoke.mjs     # offline self-check: render the six decorations with real React and assert
+scripts/release.sh "what changed"   # bump + tag + push + publish, in one command
 ```
 
 `client.js` is the hand-written plugin source; `build.mjs` only rewrites the part between
