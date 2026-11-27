@@ -100,6 +100,9 @@ node build.mjs                   # 把矿物和工具贴图内联进 client.js
 
 `assets/items/` 在 `.gitignore` 里，只在你本地构建时存在。细节见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 
+> **npm 上那份是手绘图**：从 npm 装的版本不含任何 Mojang 像素，侧栏的矿物和工具是手绘的
+> 16×16 图标；想换成原版贴图，克隆仓库跑上面两条命令再 `dsh plugin --profile web add link:<仓库路径>` 即可。
+
 箱子是个例外：Minecraft 的箱子是 3D 实体模型，`textures/entity/chest/normal.png`
 是拆开的六个面，没有 16×16 图标。所以箱子是手绘的，只借了原版木色（`#a07020` / `#c08a2e`）。
 
