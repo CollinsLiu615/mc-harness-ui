@@ -1,0 +1,60 @@
+{
+  "name": "@local/mc-harness-ui",
+  "version": "0.3.25",
+  "private": true,
+  "description": "Minecraft material skin for DeepSeek Harness: block-world palette, 2px edges, pixel fonts, a HUD strip and ore-shaped reasoning levels.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "theme",
+    "skin",
+    "minecraft",
+    "pixel-art"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:public": "node build.mjs --public",
+    "test": "node test/smoke.mjs",
+    "prepare": "node build.mjs --public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CollinsLiu615/mc-harness-ui.git"
+  },
+  "homepage": "https://github.com/CollinsLiu615/mc-harness-ui#readme",
+  "bugs": {
+    "url": "https://github.com/CollinsLiu615/mc-harness-ui/issues"
+  }
+}

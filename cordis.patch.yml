@@ -1,0 +1,3 @@
+- insert:
+    - id: mc-harness-ui
+      name: '@local/mc-harness-ui'

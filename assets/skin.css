@@ -1,0 +1,695 @@
+/*
+ * Minecraft skin — materials layer.
+ *
+ * What a token cannot express: 2px black edges, inset bevels, hard offset
+ * shadows, plank bubbles, slot frames, the 32px grid the world is drawn on.
+ *
+ * Selectors name the shipped CSS-module classes exactly (`hHd-Xa_newSession`,
+ * `uV2eYG_card`). The hash prefix belongs to one DSH build: a version that
+ * renames a module drops those rules instead of misapplying them, and the
+ * palette, the fonts and every slot decoration keep working regardless.
+ */
+
+:root {
+  --mc-edge: #0b0f0a;
+  --mc-edge-soft: rgba(11, 15, 10, 0.5);
+  --mc-bevel: inset 0 2px 0 rgba(255, 255, 255, 0.13), inset 0 -3px 0 rgba(0, 0, 0, 0.45);
+  --mc-bevel-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+  --mc-hard: 0 3px 0 rgba(0, 0, 0, 0.45);
+  --mc-grass: #7bd15c;
+  --mc-dirt: #8c5b34;
+  --mc-stone: #3d4641;
+  --mc-gold: #f6c445;
+  --mc-pixel: "Ark Pixel", "PingFang SC", monospace;
+  --mc-brand: "Press Start 2P", "Ark Pixel", monospace;
+}
+
+body[data-ds-dark-theme] {
+  --mc-panel: #101613;
+  --mc-plate: #18211d;
+  --mc-plate-2: #1f2a25;
+  --mc-slot: rgba(255, 255, 255, 0.05);
+  --mc-slot-hot: rgba(123, 209, 92, 0.14);
+  --mc-ink: #e9e4d4;
+  --mc-ink-dim: #9aa69b;
+  --mc-grid: rgba(255, 255, 255, 0.022);
+  --mc-sheen: rgba(255, 255, 255, 0.05);
+}
+
+body:not([data-ds-dark-theme]) {
+  --mc-panel: #e4e8d7;
+  --mc-plate: #f6f8ee;
+  --mc-plate-2: #ffffff;
+  --mc-slot: rgba(0, 0, 0, 0.045);
+  --mc-slot-hot: rgba(63, 138, 44, 0.12);
+  --mc-ink: #1d2418;
+  --mc-ink-dim: #5c6a54;
+  --mc-grid: rgba(0, 0, 0, 0.04);
+  --mc-sheen: rgba(255, 255, 255, 0.5);
+}
+
+/* ───────────────────────── frame ───────────────────────── */
+
+.pI_x6G_frame {
+  box-shadow: inset 0 0 0 2px var(--mc-edge);
+}
+
+.pI_x6G_sidebarCol {
+  border-right: 2px solid var(--mc-edge);
+  background-image: linear-gradient(var(--mc-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mc-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.pI_x6G_rightbarCol {
+  border-left: 2px solid var(--mc-edge);
+}
+
+.pI_x6G_bottomRow {
+  border-top: 2px solid var(--mc-edge);
+}
+
+/* ───────────────────────── sidebar ───────────────────────── */
+
+.hHd-Xa_root {
+  background: var(--mc-panel);
+}
+
+.hHd-Xa_logoRow {
+  height: 46px;
+  padding-inline: 10px;
+  border-bottom: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+}
+
+.hHd-Xa_brandName {
+  font-family: var(--mc-brand);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--mc-ink);
+}
+
+.hHd-Xa_iconButton {
+  border: 2px solid transparent;
+  color: var(--mc-ink-dim);
+}
+
+.hHd-Xa_iconButton:hover {
+  border-color: var(--mc-edge);
+  background: var(--mc-slot);
+  color: var(--mc-ink);
+}
+
+.hHd-Xa_newSessionRow {
+  padding: 10px;
+}
+
+.hHd-Xa_newSession {
+  height: 34px;
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel), var(--mc-hard);
+  color: var(--mc-ink);
+}
+
+.hHd-Xa_newSession:hover {
+  background: var(--mc-plate-2);
+}
+
+.hHd-Xa_newSession:active {
+  transform: translateY(2px);
+  box-shadow: var(--mc-bevel-sm);
+}
+
+.hHd-Xa_newSessionLabel {
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+  color: var(--mc-ink);
+}
+
+._key_38b9q_1 {
+  border: 1px solid var(--mc-edge-soft);
+  background: var(--mc-slot);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  font-family: var(--mc-pixel);
+  font-size: 9px;
+  color: var(--mc-ink-dim);
+}
+
+.hHd-Xa_panelList {
+  padding: 6px 8px;
+  gap: 2px;
+}
+
+.hHd-Xa_panelRow {
+  height: 32px;
+  padding-inline: 6px;
+  border: 2px solid transparent;
+  color: var(--mc-ink-dim);
+}
+
+.hHd-Xa_panelRow:hover {
+  border-color: var(--mc-edge);
+  background: var(--mc-slot);
+  box-shadow: var(--mc-bevel-sm);
+  color: var(--mc-ink);
+}
+
+.hHd-Xa_panelRow[aria-current="page"] {
+  border-color: var(--mc-edge);
+  background: var(--mc-slot-hot);
+  box-shadow: var(--mc-bevel-sm);
+  color: var(--mc-ink);
+}
+
+.hHd-Xa_panelTitle {
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.hHd-Xa_panelGlyph {
+  color: var(--mc-grass);
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.4));
+}
+
+.hHd-Xa_panelUnpin {
+  opacity: 0.4;
+}
+
+.hHd-Xa_footArea {
+  border-top: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+}
+
+/* workspace browser */
+
+.bhn1Oq_sectionHeader {
+  padding-block: 8px 6px;
+}
+
+.bhn1Oq_sectionLabel {
+  font-family: var(--mc-pixel);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--mc-ink-dim);
+}
+
+.bhn1Oq_iconButton {
+  border: 2px solid transparent;
+  color: var(--mc-ink-dim);
+}
+
+.bhn1Oq_iconButton:hover {
+  border-color: var(--mc-edge);
+  background: var(--mc-slot);
+  color: var(--mc-ink);
+}
+
+.bhn1Oq_search > * {
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm);
+}
+
+.YDXeBa_projectRow {
+  min-height: 30px;
+  border: 2px solid transparent;
+  color: var(--mc-ink-dim);
+  padding-inline: 4px;
+}
+
+.YDXeBa_projectRow:hover {
+  border-color: var(--mc-edge);
+  background: var(--mc-slot);
+  box-shadow: var(--mc-bevel-sm);
+  color: var(--mc-ink);
+}
+
+.YDXeBa_title {
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.YDXeBa_folder {
+  color: var(--mc-gold);
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.45));
+}
+
+/* ───────────────────────── hero ───────────────────────── */
+
+.pXSMma_stack {
+  height: auto;
+  min-height: 56px;
+  gap: 14px;
+}
+
+.pXSMma_headline {
+  height: auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.pXSMma_titleGroup {
+  font-family: var(--mc-pixel);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: var(--mc-ink);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.pXSMma_previewBadge {
+  height: auto;
+  padding: 3px 7px;
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-gold);
+  color: #1a1408;
+  box-shadow: var(--mc-bevel-sm), 0 2px 0 rgba(0, 0, 0, 0.4);
+  font-family: var(--mc-pixel);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.wSkVaW_heroWorkspaceRow {
+  gap: 8px;
+}
+
+.pXSMma_workspace {
+  height: 30px;
+  padding-inline: 8px;
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm), 0 2px 0 rgba(0, 0, 0, 0.35);
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+  color: var(--mc-ink);
+}
+
+.pXSMma_workspace:hover {
+  background: var(--mc-plate-2);
+}
+
+.pXSMma_workspaceLabel {
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+}
+
+/* ───────────────────────── composer ───────────────────────── */
+
+.uV2eYG_card,
+.uV2eYG_hero .uV2eYG_card {
+  border: 2px solid var(--mc-edge) !important;
+  border-style: solid !important;
+  border-radius: 0 !important;
+  background: var(--mc-plate) !important;
+  box-shadow: var(--mc-bevel), var(--mc-hard) !important;
+}
+
+.uV2eYG_placeholder {
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--mc-ink-dim);
+}
+
+.uV2eYG_add {
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-slot);
+  box-shadow: var(--mc-bevel-sm);
+  color: var(--mc-ink);
+}
+
+.uV2eYG_add:hover {
+  background: var(--mc-slot-hot);
+}
+
+.uV2eYG_primary {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-grass);
+  color: #0d1608;
+  box-shadow: var(--mc-bevel-sm), 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.uV2eYG_primary:hover {
+  filter: brightness(1.1);
+}
+
+.uV2eYG_primary:active {
+  transform: translateY(2px);
+  box-shadow: var(--mc-bevel-sm);
+}
+
+.uV2eYG_primary:disabled {
+  background: var(--mc-stone);
+  color: var(--mc-ink-dim);
+  filter: none;
+}
+
+/* chips: model / reasoning / permission / mode */
+
+.cubgiG_seat,
+.iWlSmW_trigger,
+.rsm-trigger {
+  height: 24px;
+  padding-inline: 6px;
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-slot);
+  box-shadow: var(--mc-bevel-sm);
+  font-family: var(--mc-pixel);
+  font-size: 11px;
+  color: var(--mc-ink);
+}
+
+.cubgiG_seat:hover,
+.iWlSmW_trigger:hover,
+.rsm-trigger:hover {
+  background: var(--mc-slot-hot);
+}
+
+.cubgiG_seatLabel {
+  font-family: var(--mc-pixel);
+  font-size: 11px;
+}
+
+/* the brand cell: the shipped mark gives way to a grass block.
+   The registration in client.js loses that seat to the shipped occupant on
+   some compositions, so the block is drawn here instead of mounted. */
+[data-slot="sidebar.brand.mark"] > * {
+  display: none !important;
+}
+
+[data-slot="sidebar.brand.mark"]::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%237bd15c%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%237bd15c%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%237bd15c%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%234e9c3b%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%2214%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2211%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%2213%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236b4425%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2215%22%20width%3D%2216%22%20height%3D%221%22%20fill%3D%22%238c5b34%22%2F%3E%3C%2Fsvg%3E");
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.45));
+}
+
+/* nav glyphs read as hotbar slots */
+.hHd-Xa_panelGlyph {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-slot);
+  box-shadow: var(--mc-bevel-sm);
+  color: var(--mc-grass);
+}
+
+.hHd-Xa_panelRow:hover .hHd-Xa_panelGlyph {
+  background: var(--mc-slot-hot);
+}
+
+.hHd-Xa_panelRow[aria-current="page"] .hHd-Xa_panelGlyph,
+.hHd-Xa_panelEntry[class*="Active"] .hHd-Xa_panelGlyph {
+  background: var(--mc-grass);
+  color: #0d1608;
+}
+
+.YDXeBa_slot.YDXeBa_folder {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--mc-edge);
+  background: var(--mc-slot);
+  box-shadow: var(--mc-bevel-sm);
+  color: var(--mc-gold);
+}
+
+/* 4px dither, the texture every surface in the world shares */
+.hHd-Xa_root,
+.wSkVaW_body,
+._pane_123xe_211 {
+  background-image:
+    repeating-linear-gradient(0deg, var(--mc-grid) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, var(--mc-grid) 0 1px, transparent 1px 4px);
+}
+
+/* ───────────────────────── conversation ───────────────────────── */
+
+.EvIC1a_column {
+  gap: 18px;
+}
+
+.Sixlwa_userStack {
+  align-items: flex-end;
+}
+
+._bubble_1sgyj_1 {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 34px),
+    linear-gradient(180deg, #a4713f 0%, var(--mc-dirt) 42%, #7c4f2c 100%);
+  box-shadow: var(--mc-bevel), var(--mc-hard);
+  padding: 10px 14px;
+  color: #fdf6e3;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+._bubble_1sgyj_1 * {
+  color: #fdf6e3;
+}
+
+.xzv4MW_actions {
+  font-family: var(--mc-pixel);
+  font-size: 9px;
+  color: var(--mc-ink-dim);
+}
+
+.xzv4MW_action:hover {
+  color: var(--mc-grass);
+}
+
+/* tool cards */
+
+._root_l4nv8_9 {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm), 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+._header_l4nv8_16 {
+  background: var(--mc-slot);
+}
+
+._title_l4nv8_104 {
+  font-family: var(--mc-pixel);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+._iconIdle_l4nv8_80 {
+  color: var(--mc-grass);
+}
+
+.XrJvXW_source {
+  font-family: var(--mc-pixel);
+  font-size: 10px;
+  color: var(--mc-ink-dim);
+}
+
+/* the run summary */
+
+.l_V-RG_root {
+  padding-inline: 8px;
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm);
+  font-family: var(--mc-pixel);
+  font-size: 11px;
+  color: var(--mc-ink);
+}
+
+.l_V-RG_durationNumber {
+  font-family: var(--mc-pixel);
+  color: var(--mc-gold);
+}
+
+/* collapsible trace section */
+
+.O_Ebla_root {
+  border-radius: 0;
+}
+
+.O_Ebla_label {
+  font-family: var(--mc-pixel);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+._text_1rdzk_17 {
+  font-family: var(--mc-pixel);
+  font-size: 11px;
+}
+
+.O_Ebla_activityIcon {
+  color: var(--mc-grass);
+}
+
+/* markdown */
+
+._markdown_13jw0_5,
+._markdown_1wejo_28 {
+  line-height: 1.75;
+}
+
+._markdown_13jw0_5 h1,
+._markdown_13jw0_5 h2,
+._markdown_13jw0_5 h3 {
+  font-family: var(--mc-pixel);
+  letter-spacing: 0.03em;
+}
+
+._markdown_13jw0_5 code {
+  border: 1px solid var(--mc-edge-soft);
+  background: var(--mc-slot);
+}
+
+._markdown_13jw0_5 pre {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm);
+}
+
+._markdown_13jw0_5 blockquote {
+  border-left: 3px solid var(--mc-grass);
+  background: var(--mc-slot);
+}
+
+/* conversation header */
+
+.wSkVaW_header {
+  border-bottom: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+}
+
+.wSkVaW_headerLeading {
+  gap: 10px;
+}
+
+.wSkVaW_titleRow {
+  font-family: var(--mc-pixel);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--mc-ink);
+}
+
+/* ───────────────────────── tabs / right bar ───────────────────────── */
+
+._tabStrip_123xe_239 {
+  border-bottom: 2px solid var(--mc-edge);
+  background: var(--mc-plate);
+}
+
+._pane_123xe_211,
+._surface_123xe_127,
+._paneBody_123xe_610 {
+  background: var(--mc-panel);
+}
+
+/* The model menu's shipped effort row gives way to the mineral ladder
+   injected into `conversation.input.model.options`. If a build renames the
+   module both rows show — a duplicate, never a broken menu. */
+._7KE1Ra_menu > div > ._7KE1Ra_cell:nth-of-type(2),
+._7KE1Ra_menu ._7KE1Ra_cell:nth-of-type(2) {
+  display: none !important;
+}
+
+/* The right-hand panel box stays mounted at its open width even when the
+   panel is closed — the app hides its CONTENT (translate + visibility), not
+   the box. An opaque surface here therefore painted a dead 648px slab over
+   the conversation. Hide the closed box outright, and only dress the open one. */
+.P3OORG_panel[aria-hidden="true"],
+.P3OORG_panel[hidden] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.P3OORG_panel[data-sidebar-right-open] {
+  border-left: 2px solid var(--mc-edge);
+  box-shadow: -4px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+.P3OORG_panel[data-sidebar-right-open] ._surface_123xe_127 {
+  border: 2px solid var(--mc-edge);
+  box-shadow: var(--mc-bevel-sm);
+}
+
+/* the mineral row sits in the same menu, so it inherits the menu material */
+._7KE1Ra_menu ._7KE1Ra_cell {
+  border-radius: 0;
+}
+
+/* ───────────────────────── menus / dialogs ───────────────────────── */
+
+[role="menu"],
+[role="listbox"],
+[role="dialog"] {
+  border: 2px solid var(--mc-edge) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--mc-bevel-sm), 0 4px 0 rgba(0, 0, 0, 0.5) !important;
+  font-family: var(--mc-pixel);
+}
+
+/* portal menus hang off a `_exits_` container */
+._exits_1sy3u_1 > * {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm), 0 4px 0 rgba(0, 0, 0, 0.5);
+  font-family: var(--mc-pixel);
+}
+
+[role="menuitem"] {
+  border-radius: 0 !important;
+  font-family: var(--mc-pixel);
+  font-size: 12px;
+}
+
+[role="menuitem"]:hover,
+[role="menuitem"][data-highlighted] {
+  background: var(--mc-slot-hot) !important;
+}
+
+/* ───────────────────────── scrollbars ───────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mc-edge-soft) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid var(--mc-panel);
+  border-radius: 0;
+  background: var(--mc-edge-soft);
+}
+
+/* The composer dock already reports tokens and cache hits; the context ring
+   repeats that as one percentage and crowds the corner. Keep the numbers. */
+.JObwrW_root {
+  display: none !important;
+}

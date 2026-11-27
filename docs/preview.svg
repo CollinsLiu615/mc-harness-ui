@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-label="Minecraft 材质皮肤写入的色板与几何">
+<rect x="0" y="0" width="1000" height="620" fill="#0c1110" />
+<text x="24" y="34" font-family="-apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#e9e4d4" text-anchor="start" letter-spacing="0.02em">MINECRAFT 材质皮肤</text>
+<text x="24" y="52" font-family="-apple-system, PingFang SC, sans-serif" font-size="11" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">写入 DSH 主题层的真实取值 —— 由 client.js 生成</text>
+<g transform="translate(24,0)">
+<rect x="0" y="64" width="470" height="372" fill="#0c1110" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="20" y="92" font-family="-apple-system, PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#e9e4d4" text-anchor="start" letter-spacing="0.02em">洞穴 / 深色</text>
+<text x="450" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" fill="#8c8f86" text-anchor="end" letter-spacing="0.02em">cave</text>
+<rect x="16" y="108" width="132" height="244" fill="#101613" stroke="rgba(233, 228, 212, 0.12)"/>
+<rect x="24" y="118" width="18" height="18" fill="#7bd15c" />
+<rect x="24" y="124" width="18" height="12" fill="#8c5b34" />
+<rect x="50" y="122" width="64" height="5" fill="#e9e4d4" opacity="0.75"/>
+<rect x="24" y="152" width="78" height="6" fill="#e9e4d4" opacity="0.22"/>
+<rect x="24" y="178" width="96" height="6" fill="#e9e4d4" opacity="0.55"/>
+<rect x="20" y="148" width="2" height="14" fill="#7bd15c" />
+<rect x="24" y="204" width="78" height="6" fill="#e9e4d4" opacity="0.22"/>
+<rect x="24" y="230" width="78" height="6" fill="#e9e4d4" opacity="0.22"/>
+<rect x="24" y="300" width="104" height="6" fill="#e9e4d4" opacity="0.18"/>
+<rect x="24" y="314" width="116" height="6" fill="#e9e4d4" opacity="0.18"/>
+<rect x="24" y="328" width="82" height="6" fill="#7bd15c" opacity="0.85"/>
+<rect x="160" y="108" width="294" height="152" fill="#131a17" stroke="rgba(233, 228, 212, 0.12)"/>
+<rect x="174" y="122" width="26" height="26" fill="#7bd15c" />
+<rect x="174" y="130" width="26" height="18" fill="#8c5b34" />
+<rect x="212" y="128" width="150" height="7" fill="#e9e4d4" opacity="0.85"/>
+<rect x="212" y="142" width="96" height="6" fill="#8c8f86" opacity="0.9"/>
+<rect x="174" y="162" width="254" height="6" fill="#e9e4d4" opacity="0.28"/>
+<rect x="174" y="176" width="232" height="6" fill="#e9e4d4" opacity="0.22"/>
+<rect x="174" y="190" width="244" height="6" fill="#e9e4d4" opacity="0.22"/>
+<rect x="174" y="210" width="266" height="34" fill="#101614" stroke="rgba(233, 228, 212, 0.16)"/>
+<rect x="184" y="220" width="92" height="5" fill="#7bd15c" opacity="0.8"/>
+<rect x="184" y="231" width="140" height="5" fill="#e9e4d4" opacity="0.3"/>
+<rect x="160" y="270" width="294" height="82" fill="#18211d" stroke="rgba(233, 228, 212, 0.12)"/>
+<rect x="174" y="296" width="180" height="6" fill="#e9e4d4" opacity="0.3"/>
+<rect x="174" y="310" width="120" height="6" fill="#e9e4d4" opacity="0.18"/>
+<rect x="372" y="300" width="62" height="28" fill="#7bd15c" />
+<text x="403" y="318" font-family="-apple-system, PingFang SC, sans-serif" font-size="11" font-weight="700" fill="#0c2408" text-anchor="middle" letter-spacing="0.02em">发送</text>
+<path d="M171 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M182 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M193 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M204 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M215 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M226 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M237 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M248 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M259 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#e2443a" opacity="0.8"/>
+<path d="M270 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#8c8f86" opacity="0.8"/>
+<text x="300" y="342" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">生存模式</text>
+<g><title>--dsw-alias-bg-base</title>
+<rect x="16" y="362" width="44" height="34" fill="#0c1110" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="16" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">岩底</text>
+</g>
+<g><title>--dsw-alias-bg-layer-1</title>
+<rect x="72" y="362" width="44" height="34" fill="#131a17" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="72" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">面板</text>
+</g>
+<g><title>--dsw-alias-label-primary</title>
+<rect x="128" y="362" width="44" height="34" fill="#e9e4d4" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="128" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">主文字</text>
+</g>
+<g><title>--dsw-alias-brand-primary</title>
+<rect x="184" y="362" width="44" height="34" fill="#7bd15c" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="184" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">草方块</text>
+</g>
+<g><title>--dsw-alias-state-warn-primary</title>
+<rect x="240" y="362" width="44" height="34" fill="#f6c445" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="240" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">金锭</text>
+</g>
+<g><title>--dsw-alias-state-error-primary</title>
+<rect x="296" y="362" width="44" height="34" fill="#e2443a" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="296" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">红石</text>
+</g>
+<g><title>--dsw-alias-markdown-code-block</title>
+<rect x="352" y="362" width="44" height="34" fill="#101614" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="352" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">代码</text>
+</g>
+<g><title>--dsw-specific-bubble</title>
+<rect x="408" y="362" width="44" height="34" fill="#33261a" stroke="rgba(233, 228, 212, 0.12)"/>
+<text x="408" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">木头</text>
+</g>
+</g>
+<g transform="translate(514,0)">
+<rect x="0" y="64" width="470" height="372" fill="#eef1e4" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="20" y="92" font-family="-apple-system, PingFang SC, sans-serif" font-size="15" font-weight="700" fill="#1d2418" text-anchor="start" letter-spacing="0.02em">平原 / 浅色</text>
+<text x="450" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="500" fill="#6d7763" text-anchor="end" letter-spacing="0.02em">plains</text>
+<rect x="16" y="108" width="132" height="244" fill="#e4e9d8" stroke="rgba(29, 36, 24, 0.16)"/>
+<rect x="24" y="118" width="18" height="18" fill="#3f8a2c" />
+<rect x="24" y="124" width="18" height="12" fill="#8c5b34" />
+<rect x="50" y="122" width="64" height="5" fill="#1d2418" opacity="0.75"/>
+<rect x="24" y="152" width="78" height="6" fill="#1d2418" opacity="0.22"/>
+<rect x="24" y="178" width="96" height="6" fill="#1d2418" opacity="0.55"/>
+<rect x="20" y="148" width="2" height="14" fill="#3f8a2c" />
+<rect x="24" y="204" width="78" height="6" fill="#1d2418" opacity="0.22"/>
+<rect x="24" y="230" width="78" height="6" fill="#1d2418" opacity="0.22"/>
+<rect x="24" y="300" width="104" height="6" fill="#1d2418" opacity="0.18"/>
+<rect x="24" y="314" width="116" height="6" fill="#1d2418" opacity="0.18"/>
+<rect x="24" y="328" width="82" height="6" fill="#3f8a2c" opacity="0.85"/>
+<rect x="160" y="108" width="294" height="152" fill="#f6f8ee" stroke="rgba(29, 36, 24, 0.16)"/>
+<rect x="174" y="122" width="26" height="26" fill="#3f8a2c" />
+<rect x="174" y="130" width="26" height="18" fill="#8c5b34" />
+<rect x="212" y="128" width="150" height="7" fill="#1d2418" opacity="0.85"/>
+<rect x="212" y="142" width="96" height="6" fill="#6d7763" opacity="0.9"/>
+<rect x="174" y="162" width="254" height="6" fill="#1d2418" opacity="0.28"/>
+<rect x="174" y="176" width="232" height="6" fill="#1d2418" opacity="0.22"/>
+<rect x="174" y="190" width="244" height="6" fill="#1d2418" opacity="0.22"/>
+<rect x="174" y="210" width="266" height="34" fill="#f2f5e8" stroke="rgba(29, 36, 24, 0.2)"/>
+<rect x="184" y="220" width="92" height="5" fill="#3f8a2c" opacity="0.8"/>
+<rect x="184" y="231" width="140" height="5" fill="#1d2418" opacity="0.3"/>
+<rect x="160" y="270" width="294" height="82" fill="#e9eddc" stroke="rgba(29, 36, 24, 0.16)"/>
+<rect x="174" y="296" width="180" height="6" fill="#1d2418" opacity="0.3"/>
+<rect x="174" y="310" width="120" height="6" fill="#1d2418" opacity="0.18"/>
+<rect x="372" y="300" width="62" height="28" fill="#3f8a2c" />
+<text x="403" y="318" font-family="-apple-system, PingFang SC, sans-serif" font-size="11" font-weight="700" fill="#f6f9ef" text-anchor="middle" letter-spacing="0.02em">发送</text>
+<path d="M171 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M182 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M193 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M204 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M215 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M226 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M237 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M248 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M259 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#c0301f" opacity="0.8"/>
+<path d="M270 334h2v-1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z" fill="#6d7763" opacity="0.8"/>
+<text x="300" y="342" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">生存模式</text>
+<g><title>--dsw-alias-bg-base</title>
+<rect x="16" y="362" width="44" height="34" fill="#eef1e4" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="16" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">岩底</text>
+</g>
+<g><title>--dsw-alias-bg-layer-1</title>
+<rect x="72" y="362" width="44" height="34" fill="#f6f8ee" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="72" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">面板</text>
+</g>
+<g><title>--dsw-alias-label-primary</title>
+<rect x="128" y="362" width="44" height="34" fill="#1d2418" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="128" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">主文字</text>
+</g>
+<g><title>--dsw-alias-brand-primary</title>
+<rect x="184" y="362" width="44" height="34" fill="#3f8a2c" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="184" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">草方块</text>
+</g>
+<g><title>--dsw-alias-state-warn-primary</title>
+<rect x="240" y="362" width="44" height="34" fill="#b07c12" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="240" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">金锭</text>
+</g>
+<g><title>--dsw-alias-state-error-primary</title>
+<rect x="296" y="362" width="44" height="34" fill="#c0301f" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="296" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">红石</text>
+</g>
+<g><title>--dsw-alias-markdown-code-block</title>
+<rect x="352" y="362" width="44" height="34" fill="#f2f5e8" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="352" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">代码</text>
+</g>
+<g><title>--dsw-specific-bubble</title>
+<rect x="408" y="362" width="44" height="34" fill="#f2e3c8" stroke="rgba(29, 36, 24, 0.16)"/>
+<text x="408" y="410" font-family="-apple-system, PingFang SC, sans-serif" font-size="9" font-weight="500" fill="#6d7763" text-anchor="start" letter-spacing="0.02em">木头</text>
+</g>
+</g>
+<rect x="24" y="456" width="952" height="1" fill="#1d2723" />
+<text x="24" y="486" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#e9e4d4" text-anchor="start" letter-spacing="0.02em">几何：圆角归零，阴影改硬偏移</text>
+<rect x="24" y="502" width="120" height="56" fill="#18211d" stroke="#2a3730" rx="28"/>
+<text x="84" y="576" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#6d7763" text-anchor="middle" letter-spacing="0.02em">--dsw-radius-panel: 28px</text>
+<text x="168" y="536" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500" fill="#7bd15c" text-anchor="middle" letter-spacing="0.02em">→</text>
+<rect x="212" y="502" width="120" height="56" fill="#18211d" stroke="#2a3730"/>
+<text x="272" y="576" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#7bd15c" text-anchor="middle" letter-spacing="0.02em">--dsw-radius-panel: 0px</text>
+<defs><filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect x="392" y="514" width="120" height="56" fill="#000" opacity="0.8" filter="url(#soft)"/>
+<rect x="388" y="502" width="120" height="56" fill="#18211d" stroke="#2a3730"/>
+<text x="448" y="576" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#6d7763" text-anchor="middle" letter-spacing="0.02em">模糊 0 4px 12px</text>
+<rect x="566" y="512" width="120" height="56" fill="#000" opacity="0.82"/>
+<rect x="560" y="502" width="120" height="56" fill="#18211d" stroke="#2a3730"/>
+<text x="620" y="576" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="500" fill="#7bd15c" text-anchor="middle" letter-spacing="0.02em">硬偏移 0 4px 0</text>
+<rect x="700" y="502" width="276" height="56" fill="#101714" stroke="#2a3730"/>
+<text x="714" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">--dsw-shadow-lv1: 0 2px 0 rgba(0,0,0,.55)</text>
+<text x="714" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="500" fill="#8c8f86" text-anchor="start" letter-spacing="0.02em">--dsw-shadow-lv1-blur: 0 0 0 transparent</text>
+<text x="24" y="606" font-family="-apple-system, PingFang SC, sans-serif" font-size="10" font-weight="500" fill="#4f594f" text-anchor="start" letter-spacing="0.02em">色取自方块：草、土、石、钻石、金锭、红石、黑曜石。方块没有弧线，所以圆角是 0，阴影不虚。</text>
+</svg>

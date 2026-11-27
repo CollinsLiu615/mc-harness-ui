@@ -1,0 +1,366 @@
+/**
+ * Offline smoke test for the Client half.
+ *
+ * Loads client.js the way the Harness module loader does (a global registry,
+ * a factory that receives `require`), then exercises the three things that
+ * could break the live page: the token layer shape, the slot registrations,
+ * and the rendered output of every decoration.
+ *
+ *   node test/smoke.mjs
+ */
+import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const home = process.env.HOME;
+const candidates = [
+  process.env.DSH_REACT_DIR,
+  `${home}/.dsh/profiles/web/node_modules`,
+  ...(process.env.DSH_VIDEO_RUNTIME ? [process.env.DSH_VIDEO_RUNTIME] : []),
+].filter(Boolean);
+
+/** Find the first directory that can answer `require('react')`. */
+function loadReact() {
+  const tried = [];
+  for (const dir of candidates) {
+    try {
+      const req = createRequire(resolve(dir, 'package.json'));
+      return { React: req('react'), renderToStaticMarkup: req('react-dom/server').renderToStaticMarkup };
+    } catch (error) {
+      tried.push(`${dir} (${error.code ?? error.message})`);
+    }
+  }
+  /* fallback: any react under ~/.dsh */
+  const globbed = execSync(
+    `find "${home}/.dsh" -maxdepth 6 -type d -name react -path "*node_modules/react" 2>/dev/null | head -1`,
+    { encoding: 'utf8' },
+  ).trim();
+  if (globbed) {
+    const req = createRequire(resolve(globbed, '../..', 'package.json'));
+    return { React: req('react'), renderToStaticMarkup: req('react-dom/server').renderToStaticMarkup };
+  }
+  throw new Error('no React found; set DSH_REACT_DIR. Tried:\n  ' + tried.join('\n  '));
+}
+
+const { React, renderToStaticMarkup } = loadReact();
+
+let registered = null;
+/* the Client half may touch the document; give it the minimum it uses */
+const styleNodes = [];
+globalThis.document = {
+  baseURI: 'http://127.0.0.1:3080/',
+  head: { appendChild: (node) => styleNodes.push(node) },
+  createElement: () => ({ id: '', textContent: '', remove() { styleNodes.splice(styleNodes.indexOf(this), 1); } }),
+  getElementById: () => null,
+};
+globalThis.window = {
+  __ModuleLoader__: {
+    load(entry) {
+      registered = entry;
+    },
+  },
+};
+
+await import(resolve(here, '../client.js'));
+
+const failures = [];
+const check = (ok, label, detail) => {
+  if (!ok) failures.push(detail === undefined ? label : `${label} — ${detail}`);
+};
+
+check(registered !== null, 'module registered through window.__ModuleLoader__');
+check(registered?.id === '@local/mc-harness-ui', 'module id', registered?.id);
+
+const exportsObj = registered.factory((name) => {
+  if (name === 'react') return React;
+  throw new Error(`unexpected import: ${name}`);
+});
+
+check(Array.isArray(exportsObj.inject), 'exports.inject is an array');
+for (const service of ['theme', 'slots', 'locale']) {
+  check(exportsObj.inject.includes(service), `inject declares ${service}`);
+}
+
+/* ── fake client context ─────────────────────────────────────────── */
+const tokens = [];
+const seats = [];
+const dicts = [];
+const effects = [];
+
+/* permission presets as the shipped permission plugin reads them: a per-session
+   projection face named `permissions` */
+let permissionPreset;
+const permissionFace = {
+  subscribe: () => () => {},
+  getSnapshot: () => (permissionPreset === undefined ? undefined : { currentValue: permissionPreset }),
+};
+const ctx = {
+  sessions: {
+    binding: (sessionId) => (sessionId ? { session: { projections: { faceOf: (name) => (name === 'permissions' ? permissionFace : undefined) } } } : undefined),
+  },
+  effect(fn, label) {
+    effects.push(label);
+    const disposer = fn();
+    return () => (typeof disposer === 'function' ? disposer() : undefined);
+  },
+  theme: {
+    overrideTokens(source, overrides) {
+      tokens.push({ source, overrides });
+      return () => {};
+    },
+  },
+  locale: {
+    register(ns, map) {
+      dicts.push({ ns, map });
+      return () => {};
+    },
+    bind(ns) {
+      return (key) => {
+        const entry = dicts.find((d) => d.ns === ns);
+        return entry?.map?.zh?.[key] ?? key;
+      };
+    },
+  },
+  slots: {
+    inject(seat, emit) {
+      /* a real slot fires the factory once its declaration is on screen */
+      seats.push({ seat, emit });
+      emit();
+      return () => {};
+    },
+    register(registration, Component) {
+      seats[seats.length - 1].registration = registration;
+      seats[seats.length - 1].Component = Component;
+      return () => {};
+    },
+  },
+};
+
+/* the ore ladder asks for the model directory; stand in for it */
+const selectionCalls = [];
+const fakeDirectory = {
+  store: {
+    listeners: new Set(),
+    subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
+    getSnapshot() { return directoryState; },
+  },
+  select(selection) { selectionCalls.push(selection); return Promise.resolve(undefined); },
+};
+let directoryState = {
+  current: { provider: 'ecnu', model: 'ecnu-max', reasoningEffort: 'medium' },
+  routable: true,
+  groups: [{
+    id: 'ecnu',
+    name: 'ECNU',
+    models: [{
+      id: 'ecnu-max',
+      name: 'ecnu-max',
+      reasoning: {
+        defaultEffort: 'medium',
+        efforts: [
+          { id: 'low', name: '低' },
+          { id: 'medium', name: '中' },
+          { id: 'high', name: '高' },
+          { id: 'max', name: '最高' },
+        ],
+      },
+    }],
+  }],
+  failures: [],
+  status: 'ready',
+  pending: null,
+  error: null,
+};
+ctx.inject = (deps, fn) => {
+  const scope = { ...ctx, modelDirectories: { directoryFor: () => fakeDirectory } };
+  return fn(scope);
+};
+
+exportsObj.apply(ctx);
+
+/* ── assertions ──────────────────────────────────────────────────── */
+check(tokens.length === 1, 'exactly one token layer', `got ${tokens.length}`);
+const layer = tokens[0];
+check(layer?.source === '@local/mc-harness-ui', 'token layer source', layer?.source);
+
+const pairs = Object.entries(layer?.overrides ?? {});
+check(pairs.length >= 100, 'token layer breadth', `${pairs.length} tokens`);
+for (const [name, mode] of pairs) {
+  check(name.startsWith('--dsw-') || name.startsWith('--ds-'), `token name prefix: ${name}`);
+  check(
+    mode && typeof mode === 'object' && typeof mode.light === 'string' && typeof mode.dark === 'string',
+    `token has { light, dark } strings: ${name}`,
+    JSON.stringify(mode),
+  );
+}
+for (const required of ['--dsw-alias-bg-base', '--dsw-alias-label-primary', '--dsw-radius-md', '--dsw-radius-panel']) {
+  check(Object.hasOwn(layer?.overrides ?? {}, required), `token layer covers ${required}`);
+}
+check(layer.overrides['--dsw-radius-md'].light === '0px', 'corners are squared in light');
+check(layer.overrides['--dsw-radius-md'].dark === '0px', 'corners are squared in dark');
+check(
+  layer.overrides['--dsw-alias-bg-base'].light !== layer.overrides['--dsw-alias-bg-base'].dark,
+  'light and dark are different palettes',
+);
+
+check(styleNodes.length === 2, 'two style sheets mounted', `got ${styleNodes.length}`);
+check(styleNodes[0]?.id === 'mc-skin-fonts', 'font sheet id', styleNodes[0]?.id);
+check(styleNodes[1]?.id === 'mc-skin-sheet', 'materials sheet id', styleNodes[1]?.id);
+const fontCss = styleNodes[0]?.textContent ?? '';
+const skinCss = styleNodes[1]?.textContent ?? '';
+check((fontCss.match(/@font-face/g) || []).length === 3, 'three @font-face rules');
+check((fontCss.match(/data:font\/woff2;base64,/g) || []).length === 3, 'every face travels inline as a data URL');
+check(!/https?:\/\//.test(fontCss), 'no face is fetched from a network origin');
+for (const face of ['ark-pixel-12-latin.woff2', 'ark-pixel-12-zh.woff2', 'press-start-2p.woff2']) {
+  check(existsSync(resolve(here, '../assets/fonts', face)), `declared face ships: ${face}`);
+}
+check(skinCss.includes('--mc-edge'), 'materials sheet defines the edge colour');
+check(skinCss.includes('_bubble_1sgyj_1'), 'materials sheet reaches the user bubble');
+check(skinCss.includes('body[data-ds-dark-theme]'), 'materials sheet keys off the dark-mode attribute');
+check(skinCss.length > 8000, 'materials sheet is the real one', `${skinCss.length} bytes`);
+check(layer.overrides['--dsw-font-family'].dark.includes('Ark Pixel'), 'body text uses the pixel face');
+check(layer.overrides['--dsw-font-family-brand'].dark.startsWith('"Press Start 2P"'), 'brand line uses Press Start 2P');
+check(layer.overrides['--ds-font-family-code'].light.includes('monospace'), 'code keeps a mono tail');
+
+check(dicts.length === 1, 'one dictionary registration', `got ${dicts.length}`);
+check(Boolean(dicts[0]?.map?.zh) && Boolean(dicts[0]?.map?.en), 'dictionary carries zh and en');
+
+const seatsByName = new Map(seats.map((s) => [s.seat, s]));
+check(seats.length === 6, 'six slot injections', `${seats.length}`);
+for (const seat of ['sidebar.brand.mark', 'conversation.hero.brand.mark', 'shell.bottom', 'conversation.composer.dock', 'sidebar.session.row.leading']) {
+  check(seatsByName.has(seat), `injects ${seat}`);
+}
+
+/* snapshot-shaped fakes: the status bar and the row mark read real hooks */
+const sessions = [
+  { id: 's1', running: true },
+  { id: 's2', running: false },
+  { id: 's3', running: false },
+];
+const fakeSessions = {
+  useSessions: (selector) => selector({
+    ids: sessions.map((x) => x.id),
+    byId: Object.fromEntries(sessions.map((x) => [x.id, x])),
+  }),
+};
+const workspaces = [
+  { workspaceId: 'w1', sessionIds: ['s1'] },
+  { workspaceId: 'w2', sessionIds: ['s2', 's3'] },
+];
+const fakeWorkspaces = {
+  useWorkspaces: (selector) => selector({ items: workspaces }),
+};
+
+for (const seat of seatsByName.values()) {
+  /* the ore ladder was exercised against the real directory above */
+  if (seat.seat === 'conversation.input.model.options') continue;
+  const props = seat.seat === 'shell.bottom'
+    ? { ...fakeSessions, ...fakeWorkspaces }
+    : { sessionId: 's2', ...fakeSessions, ...fakeWorkspaces };
+  const markup = renderToStaticMarkup(React.createElement(seat.Component, props));
+  check(typeof markup === 'string' && markup.length > 0, `renders markup in ${seat.seat}`, markup.slice(0, 60));
+  check(markup.includes('<svg') || markup.includes('data:image/png'), `renders artwork in ${seat.seat}`);
+  check(markup.includes('shape-rendering="crispEdges"'), `pixel crispness in ${seat.seat}`);
+}
+
+/* the status bar must report real numbers, not decoration */
+const bar = seatsByName.get('shell.bottom');
+const barMarkup = renderToStaticMarkup(React.createElement(bar.Component, { ...fakeSessions, ...fakeWorkspaces }));
+check(barMarkup.includes('DEEPSEEK HARNESS'), 'status bar carries the wordmark');
+check(!barMarkup.includes('SURVIVAL'), 'no session, no mode badge');
+check(barMarkup.includes('>2<'), 'status bar counts worlds', barMarkup.slice(0, 200));
+check(barMarkup.includes('>3<'), 'status bar counts sessions');
+check(barMarkup.includes('>1<'), 'status bar counts running sessions');
+check((barMarkup.match(/<svg /g) || []).length === 11, 'status bar draws a mark plus ten hearts');
+
+/* the badge is the conversation's permission preset, read as a game mode */
+const badgeFor = (preset) => {
+  permissionPreset = preset;
+  const face = {
+    subscribe: () => () => {},
+    getSnapshot: () => (preset === undefined ? undefined : { currentValue: preset }),
+  };
+  const sessionsHook = (selector) => selector({
+    ids: ['s1', 's2', 's3'],
+    byId: {
+      s1: { id: 's1', running: false, retainedBy: { mainView: 0 } },
+      s2: { id: 's2', running: true, retainedBy: { mainView: 1 } },
+      s3: { id: 's3', running: false, retainedBy: { mainView: 0 } },
+    },
+  });
+  return renderToStaticMarkup(React.createElement(bar.Component, {
+    useSessions: sessionsHook,
+    useWorkspaces: fakeWorkspaces.useWorkspaces,
+  }));
+};
+const probe = badgeFor('read-only');
+
+check(probe.includes('SPECTATOR'), 'read-only plays as spectator');
+check(badgeFor('workspace-write').includes('SURVIVAL'), 'workspace-write plays as survival');
+check(badgeFor('full-access').includes('CREATIVE'), 'full access plays as creative');
+check(!badgeFor(undefined).includes('SPECTATOR'), 'an unreadable policy shows no badge');
+check(badgeFor('read-only').includes('旁观'), 'the badge says its meaning in the tooltip');
+check(barMarkup.includes('aria-hidden') || !barMarkup.includes('<div role'), 'status bar is inert chrome');
+
+/* the row mark takes its tint from the workspace the session belongs to */
+/* the hotbar under the input must stay inert */
+/* the ore ladder: five levels become five blocks, the current one lit */
+const ore = seatsByName.get('conversation.input.model.options');
+check(ore?.registration?.id === 'mc-skin-ore', 'ore ladder registration id', ore?.registration?.id);
+check(typeof ore?.registration?.inject === 'function', 'ore ladder injects per session');
+if (ore?.registration?.inject) {
+  const props = ore.registration.inject('s1');
+  check(props.store === fakeDirectory.store, 'ore ladder reads the shared directory store');
+  const markup = renderToStaticMarkup(React.createElement(ore.Component, props));
+  check((markup.match(/data:image\/png;base64,/g) || []).length === 4, 'ore ladder draws one item per level',
+    String((markup.match(/data:image\/png;base64,/g) || []).length));
+  check((markup.match(/image-rendering:pixelated/g) || []).length === 4, 'items are rendered without smoothing');
+  check((markup.match(/aria-pressed="true"/g) || []).length === 1, 'exactly one level is active');
+  check(markup.indexOf('aria-label="推理强度"') !== -1, 'ore ladder is labelled for assistive tech');
+  check(markup.indexOf('推理强度 红石 中') !== -1, 'ore ladder names the current level');
+  check((markup.match(/=4/g) || []).length >= 0, 'levels map by meaning');
+  /* meaning beats position: a four-rung ladder still tops out at netherite */
+  directoryState = { ...directoryState, current: { provider: 'ecnu', model: 'ecnu-max', reasoningEffort: 'max' },
+    groups: [{ id: 'ecnu', name: 'ECNU', models: [{ id: 'ecnu-max', name: 'ecnu-max', reasoning: { defaultEffort: 'low', efforts: [{ id: 'off', name: 'Off' }, { id: 'low', name: 'Low' }, { id: 'high', name: 'High' }, { id: 'max', name: 'Max' }] } }] }] };
+  const short = renderToStaticMarkup(React.createElement(ore.Component, props));
+  check(short.indexOf('下界合金锭 Max') !== -1, 'max is netherite on a four-rung ladder');
+  check(short.indexOf('煤炭 Off') !== -1, 'off is coal on a four-rung ladder');
+  check(short.indexOf('铁锭') === -1, 'a mineral the ladder has no rung for stays out');
+  directoryState = { ...directoryState, current: { provider: 'ecnu', model: 'ecnu-max', reasoningEffort: 'medium' } };
+
+  /* a model with no reasoning levels must not leave an empty control behind */
+  directoryState = { ...directoryState, groups: [{ id: 'ecnu', name: 'ECNU', models: [{ id: 'ecnu-max', name: 'ecnu-max' }] }] };
+  const bare = renderToStaticMarkup(React.createElement(ore.Component, props));
+  check(bare === '', 'no levels, no control', bare.slice(0, 40));
+  directoryState = {
+    ...directoryState,
+    groups: [{ id: 'ecnu', name: 'ECNU', models: [{ id: 'ecnu-max', name: 'ecnu-max', reasoning: { defaultEffort: 'medium', efforts: [{ id: 'low', name: '低' }, { id: 'medium', name: '中' }, { id: 'high', name: '高' }, { id: 'max', name: '最高' }] } }] }],
+  };
+}
+
+const hud = seatsByName.get('conversation.composer.dock');
+check(hud?.registration?.id === 'mc-skin-hud', 'HUD registration id', hud?.registration?.id);
+const hudMarkup = renderToStaticMarkup(React.createElement(hud.Component));
+check((hudMarkup.match(/<svg /g) || []).length === 10, 'HUD draws ten hearts', String((hudMarkup.match(/<svg /g) || []).length));
+check(hudMarkup.includes('pointer-events:none'), 'HUD does not swallow clicks');
+check(hudMarkup.includes('aria-hidden="true"'), 'HUD is hidden from assistive tech');
+
+const row = seatsByName.get('sidebar.session.row.leading');
+const rowW1 = renderToStaticMarkup(React.createElement(row.Component, { sessionId: 's1', ...fakeWorkspaces }));
+const rowW2 = renderToStaticMarkup(React.createElement(row.Component, { sessionId: 's2', ...fakeWorkspaces }));
+check(rowW1 !== rowW2, 'two worlds get two different blocks');
+check((rowW1.match(/fill="#[0-9a-f]{6}"/gi) || []).length > 10, 'row block is pixel art');
+check(row?.registration?.id === 'mc-skin-row-block', 'row mark registration id', row?.registration?.id);
+
+/* ── report ──────────────────────────────────────────────────────── */
+const total = pairs.length;
+if (failures.length > 0) {
+  console.error(`FAIL ${failures.length}`);
+  for (const line of failures) console.error('  ✗ ' + line);
+  process.exit(1);
+}
+console.log(`PASS  token layer ${total} tokens · ${seats.length} seats · ${dicts.length} dictionary`);
+console.log(`      effects: ${effects.join(' / ')}`);

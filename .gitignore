@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+
+# Vanilla item textures extracted from a local Minecraft install. Optional,
+# local only, and never redistributed: the plugin falls back to hand-drawn art.
+assets/items/
