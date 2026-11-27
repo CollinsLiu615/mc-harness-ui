@@ -55,7 +55,8 @@
     "build": "node build.mjs",
     "build:public": "node build.mjs --public",
     "test": "node test/smoke.mjs",
-    "prepare": "node build.mjs --public"
+    "prepare": "node build.mjs --public",
+    "postpack": "node build.mjs"
   },
   "repository": {
     "type": "git",

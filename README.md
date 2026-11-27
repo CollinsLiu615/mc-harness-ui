@@ -6,6 +6,7 @@
 
 ![version](https://img.shields.io/github/v/tag/CollinsLiu615/mc-harness-ui?label=version&color=7bd15c)
 ![license](https://img.shields.io/github/license/CollinsLiu615/mc-harness-ui?color=7bd15c)
+![npm](https://img.shields.io/npm/v/dsh-plugin-mc-harness-ui?color=7bd15c)
 ![dsh client plugin](https://img.shields.io/badge/dsh_client_plugin-web-3fd9c8)
 ![platform](https://img.shields.io/badge/platform-DeepSeek%20Harness%20Web-f6c445)
 

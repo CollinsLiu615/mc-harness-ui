@@ -99,5 +99,5 @@ writeFileSync(clientPath, next);
 console.log(
   `client.js  ${(next.length / 1024).toFixed(0)} KB  (css ${(css.length / 1024).toFixed(1)} KB, fonts ${(
     (latin.length + zh.length + press.length) / 1024
-  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/6)`,
+  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/${TOOL_NAMES.length})`,
 );
