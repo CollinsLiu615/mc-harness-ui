@@ -276,6 +276,16 @@ check(barMarkup.includes('>3<'), 'status bar counts sessions');
 check(barMarkup.includes('>1<'), 'status bar counts running sessions');
 check((barMarkup.match(/<svg /g) || []).length === 11, 'status bar draws a mark plus ten hearts');
 
+/* the composer hotbar shows the context gauge instead of the shipped ring */
+const hudSeat = seatsByName.get('conversation.composer.dock');
+const hudWith = (pressure) => renderToStaticMarkup(React.createElement(hudSeat.Component, {
+  useProjection: (key) => (key === 'contextPressure' ? pressure : undefined),
+}));
+check(hudWith({ projectedTokens: 32000, contextWindow: 128000 }).includes('EXP 25%'), 'hotbar reads the context percent');
+check(hudWith({ pressureTokens: 115000, contextWindow: 128000 }).includes('EXP 90%'), 'hotbar falls back to raw pressure tokens');
+check(hudWith(undefined).includes('>EXP<'), 'no capacity, no number');
+check((hudWith({ projectedTokens: 32000, contextWindow: 128000 }).match(/width:25%/g) || []).length === 1, 'the XP track fills to the reading');
+
 /* the badge is the conversation's permission preset, read as a game mode */
 const badgeFor = (preset) => {
   permissionPreset = preset;

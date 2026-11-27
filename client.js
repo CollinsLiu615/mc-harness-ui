@@ -269,7 +269,25 @@ window.__ModuleLoader__.load({
     }
 
     /** Ten hearts and an XP rail, sitting under the input like a hotbar. */
-    function Hud() {
+    /** Context occupancy from the token meter projection, or null. */
+    function contextPercent(useProjection) {
+      if (typeof useProjection !== 'function') return null;
+      try {
+        const pressure = useProjection('contextPressure');
+        const used = pressure && (pressure.projectedTokens !== undefined ? pressure.projectedTokens : pressure.pressureTokens);
+        if (used === undefined || !pressure.contextWindow) return null;
+        return Math.max(0, Math.min(100, Math.round((used / pressure.contextWindow) * 100)));
+      } catch (error) {
+        return null;
+      }
+    }
+
+    /* The docked hotbar: hearts, an XP track that doubles as the context
+       gauge, and the reading the shipped ring used to show. */
+    function Hud(props) {
+      const p = props || {};
+      const percent = contextPercent(p.useProjection);
+      const filled = percent === null ? 0 : percent;
       const hearts = [];
       for (let i = 0; i < 10; i += 1) {
         hearts.push(h('span', { key: i, style: { marginRight: 2 } }, sprite('heart', HEART, 10)));
@@ -288,6 +306,7 @@ window.__ModuleLoader__.load({
       },
       h('span', { style: { display: 'inline-flex' } }, hearts),
       h('span', {
+        title: percent === null ? '暂时没有上下文占用数据' : ('上下文已用 ' + percent + '%'),
         style: {
           position: 'relative',
           width: 96,
@@ -299,8 +318,12 @@ window.__ModuleLoader__.load({
         style: {
           position: 'absolute',
           inset: 0,
-          width: '38%',
-          background: 'var(--mc-grass, #7bd15c)',
+          width: filled + '%',
+          background: filled >= 90
+            ? 'var(--mc-red, #e2443a)'
+            : filled >= 70
+              ? 'var(--mc-gold, #f6c445)'
+              : 'var(--mc-grass, #7bd15c)',
           boxShadow: 'inset 0 2px 0 rgba(255,255,255,.35)',
         },
       })),
@@ -310,7 +333,7 @@ window.__ModuleLoader__.load({
           letterSpacing: '0.12em',
           color: 'var(--dsw-alias-label-tertiary)',
         },
-      }, 'SURVIVAL'));
+      }, percent === null ? 'EXP' : 'EXP ' + percent + '%'));
     }
 
     /* The reasoning ladder, read as ore quality. Ids come from the Host
