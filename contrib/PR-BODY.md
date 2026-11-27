@@ -1,0 +1,24 @@
+Adds `CollinsLiu615/mc-harness-ui` under **Themes & Appearance** (`category: theme`).
+
+One file: `data/plugins/CollinsLiu615__mc-harness-ui.yml`.
+
+**What it is.** A client skin plugin for the Web UI, installed with
+`dsh plugin --profile web add dsh-plugin-mc-harness-ui` (also on npm as
+`dsh-plugin-mc-harness-ui@0.3.26`). It declares `dsh.bundle` + `dsh.client` and ships a
+`cordis.patch.yml`, so `dsh plugin add` handles it directly — no build step for users.
+
+**Claims in the description, all checkable in the repo:**
+- two palettes (cave dark / plains light): 126 theme tokens overridden in `client.js`
+- hard 2px edges and bevels: `assets/skin.css`, radius tokens zeroed
+- inlined pixel fonts: Ark Pixel 12 + Press Start 2P, base64 inside `client.js` (the Host asset route serves images only)
+- chests for projects, one tool per task: `sidebar.session.row.leading` seat, 42 vanilla tool textures locally / hand-drawn in the published bundle
+- swinging tool while a task runs: CSS `steps()` animation, respects `prefers-reduced-motion`
+- permission-driven game-mode badge: `projections.faceOf('permissions')` → SPECTATOR / SURVIVAL / CREATIVE
+- reasoning effort as ores: `conversation.input.model.options`, seven minerals mapped by meaning (off=coal … max=netherite)
+
+**No Mojang assets redistributed.** `assets/items/` is git-ignored; the published bundle draws its own 16×16 icons. The optional extractor reads textures from a copy of the game the user owns, locally.
+
+**Requirements declared:** `engines: { node: ">=20", dsh: ">=0.2.2-rc.3" }`, tested on `0.2.2-rc.5`.
+Repo topic `dsh-plugin` added; repo is past the 1-day bar.
+
+MIT, Apache-free deps (zero runtime dependencies).
