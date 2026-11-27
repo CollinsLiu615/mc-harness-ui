@@ -713,18 +713,41 @@ body:not([data-ds-dark-theme]) {
 
 /* A task's tool sits in the row like a held item; while the task runs it swings
    left and right, the way you work a block. Discrete steps keep it pixel-art. */
-/* an inventory slot behind the tool, so a 16px item reads at row size */
+/* The task's tool sits in an inventory slot. Which tool is decided per row by
+   the generated rules (row position → --mc-tool-src), so the same art shows
+   while the task is idle and while it runs. */
 .mc-tool {
-  transform-origin: 65% 70%;
-  will-change: transform;
-  background: var(--mc-slot, rgba(255, 255, 255, 0.05));
+  background-image: var(--mc-tool-src);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  image-rendering: pixelated;
+  background-color: var(--mc-slot, rgba(255, 255, 255, 0.05));
   box-shadow: inset 0 0 0 1px var(--mc-edge, #0b0f0a), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   border-radius: 0;
+  transform-origin: 65% 70%;
 }
 
-.mc-tool-swing {
+/* A running task shows the shipped status dot where this seat would be. The dot
+   is dropped and the very same tool is painted on the cell instead — swinging,
+   left and right, the way you work a block. */
+.YDXeBa_sessionRow > span:nth-child(1):not(:has(.mc-tool)) {
+  background-image: var(--mc-tool-src);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  image-rendering: pixelated;
+  background-color: var(--mc-slot, rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 0 0 1px var(--mc-edge, #0b0f0a), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform-origin: 65% 70%;
   animation: mc-hammer 1.6s steps(1, end) infinite;
 }
+
+.YDXeBa_sessionRow > span:nth-child(1):not(:has(.mc-tool)) > * {
+  display: none !important;
+}
+
+/* BUILD:TOOLRULES */
 
 @keyframes mc-hammer {
   0%,
@@ -741,7 +764,7 @@ body:not([data-ds-dark-theme]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mc-tool-swing {
+  .YDXeBa_sessionRow > span:nth-child(1):not(:has(.mc-tool)) {
     animation: none;
   }
 }

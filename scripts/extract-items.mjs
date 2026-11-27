@@ -15,7 +15,13 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const WANTED = ['coal', 'iron_ingot', 'gold_ingot', 'redstone', 'lapis_lazuli', 'diamond', 'netherite_ingot'];
+const ORES = ['coal', 'iron_ingot', 'gold_ingot', 'redstone', 'lapis_lazuli', 'diamond', 'netherite_ingot'];
+/* Every material × every kind: 42 tools, one per project folder. Recent versions
+   also ship copper tools and spears, older jars simply supply fewer of these. */
+const MATERIALS = ['wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite'];
+const KINDS = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'spear'];
+const TOOLS = MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`));
+const WANTED = [...ORES, ...TOOLS];
 const CANDIDATE_ROOTS = [
   join(homedir(), 'Library/Application Support/minecraft'),
   join(homedir(), '.minecraft'),

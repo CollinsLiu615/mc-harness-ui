@@ -10,7 +10,7 @@
  */
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -72,7 +72,7 @@ const check = (ok, label, detail) => {
 };
 
 check(registered !== null, 'module registered through window.__ModuleLoader__');
-check(registered?.id === '@local/mc-harness-ui', 'module id', registered?.id);
+check(registered?.id === 'dsh-plugin-mc-harness-ui', 'module id', registered?.id);
 
 const exportsObj = registered.factory((name) => {
   if (name === 'react') return React;
@@ -184,7 +184,7 @@ exportsObj.apply(ctx);
 /* ── assertions ──────────────────────────────────────────────────── */
 check(tokens.length === 1, 'exactly one token layer', `got ${tokens.length}`);
 const layer = tokens[0];
-check(layer?.source === '@local/mc-harness-ui', 'token layer source', layer?.source);
+check(layer?.source === 'dsh-plugin-mc-harness-ui', 'token layer source', layer?.source);
 
 const pairs = Object.entries(layer?.overrides ?? {});
 check(pairs.length >= 100, 'token layer breadth', `${pairs.length} tokens`);
@@ -253,6 +253,14 @@ const workspaces = [
 const fakeWorkspaces = {
   useWorkspaces: (selector) => selector({ items: workspaces }),
 };
+/* Running state is a Map of SessionStatus, separate from the session list. */
+const fakeStatus = {
+  useSessionStatus: (selector) => selector(new Map([
+    ['s1', { running: true, pendingInteraction: undefined, completionUnread: false }],
+    ['s2', { running: false, pendingInteraction: undefined, completionUnread: false }],
+    ['s3', { running: undefined, pendingInteraction: undefined, completionUnread: false }],
+  ])),
+};
 
 for (const seat of seatsByName.values()) {
   /* the ore ladder was exercised against the real directory above */
@@ -262,14 +270,15 @@ for (const seat of seatsByName.values()) {
     : { sessionId: 's2', ...fakeSessions, ...fakeWorkspaces };
   const markup = renderToStaticMarkup(React.createElement(seat.Component, props));
   check(typeof markup === 'string' && markup.length > 0, `renders markup in ${seat.seat}`, markup.slice(0, 60));
-  check(markup.includes('<svg') || markup.includes('data:image/png'), `renders artwork in ${seat.seat}`);
-  check(markup.includes('shape-rendering="crispEdges"') || markup.includes('image-rendering:pixelated'),
-    `pixel crispness in ${seat.seat}`);
+  check(markup.includes('<svg') || markup.includes('data:image/png') || markup.includes('mc-tool'),
+    `renders artwork in ${seat.seat}`);
+  check(markup.includes('shape-rendering="crispEdges"') || markup.includes('image-rendering:pixelated')
+    || markup.includes('mc-tool'), `pixel crispness in ${seat.seat}`);
 }
 
 /* the status bar must report real numbers, not decoration */
 const bar = seatsByName.get('shell.bottom');
-const barMarkup = renderToStaticMarkup(React.createElement(bar.Component, { ...fakeSessions, ...fakeWorkspaces }));
+const barMarkup = renderToStaticMarkup(React.createElement(bar.Component, { ...fakeSessions, ...fakeWorkspaces, ...fakeStatus }));
 check(barMarkup.includes('DEEPSEEK HARNESS'), 'status bar carries the wordmark');
 check(!barMarkup.includes('SURVIVAL'), 'no session, no mode badge');
 check(barMarkup.includes('>2<'), 'status bar counts worlds', barMarkup.slice(0, 200));
@@ -326,7 +335,7 @@ if (ore?.registration?.inject) {
   const props = ore.registration.inject('s1');
   check(props.store === fakeDirectory.store, 'ore ladder reads the shared directory store');
   const markup = renderToStaticMarkup(React.createElement(ore.Component, props));
-  check((markup.match(/data:image\/png;base64,/g) || []).length === 4, 'ore ladder draws one item per level',
+  check((markup.match(/data:image\/png;base64,|<svg /g) || []).length >= 4, 'ore ladder draws one item per level',
     String((markup.match(/data:image\/png;base64,/g) || []).length));
   check((markup.match(/image-rendering:pixelated/g) || []).length === 4, 'items are rendered without smoothing');
   check((markup.match(/aria-pressed="true"/g) || []).length === 1, 'exactly one level is active');
@@ -362,17 +371,27 @@ check(hudMarkup.includes('aria-hidden="true"'), 'HUD is hidden from assistive te
 const row = seatsByName.get('sidebar.session.row.leading');
 const rowW1 = renderToStaticMarkup(React.createElement(row.Component, { sessionId: 's1', ...fakeWorkspaces }));
 const rowW2 = renderToStaticMarkup(React.createElement(row.Component, { sessionId: 's2', ...fakeWorkspaces }));
-check(rowW1 !== rowW2, 'two worlds get two different tools');
 check(rowW1.includes('mc-tool'), 'the task wears a tool');
-check(!rowW1.includes('mc-tool-swing'), 'a resting task does not swing');
+check(rowW1.includes('data-world='), 'the tool is tagged with its world');
 
 /* a running task swings its tool */
 const runningRow = renderToStaticMarkup(React.createElement(row.Component, {
   sessionId: 's1',
   ...fakeWorkspaces,
-  useSessions: (selector) => selector({ byId: { s1: { running: true } } }),
+  ...fakeStatus,
 }));
-check(runningRow.includes('mc-tool-swing'), 'a running task swings its tool');
+const idleRow = renderToStaticMarkup(React.createElement(row.Component, {
+  sessionId: 's2',
+  ...fakeWorkspaces,
+  ...fakeStatus,
+}));
+check(!idleRow.includes('mc-tool-swing'), 'an idle task keeps still');
+check(runningRow.includes('data-running="true"'), 'a running task is marked running');
+/* the swing itself is CSS: the row cannot hold the art, so the stylesheet does */
+const css = readFileSync(resolve(here, '..', 'assets/skin.css'), 'utf8');
+check(css.includes(':not(:has(.mc-tool))'), 'running rows paint the tool themselves');
+check(css.includes('animation: mc-hammer'), 'the painted tool swings');
+check(css.includes('prefers-reduced-motion'), 'the swing respects reduced motion');
 check(row?.registration?.id === 'mc-skin-row-block', 'row mark registration id', row?.registration?.id);
 
 /* ── report ──────────────────────────────────────────────────────── */

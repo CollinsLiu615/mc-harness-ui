@@ -1,7 +1,6 @@
 {
-  "name": "@local/mc-harness-ui",
+  "name": "dsh-plugin-mc-harness-ui",
   "version": "0.3.25",
-  "private": true,
   "description": "Minecraft material skin for DeepSeek Harness: block-world palette, 2px edges, pixel fonts, a HUD strip and ore-shaped reasoning levels.",
   "type": "module",
   "exports": {
@@ -43,6 +42,7 @@
     "pixel-art"
   ],
   "license": "MIT",
+  "author": "Collins Liu <17645819+collinsliu615@user.noreply.gitee.com>",
   "scripts": {
     "build": "node build.mjs",
     "build:public": "node build.mjs --public",

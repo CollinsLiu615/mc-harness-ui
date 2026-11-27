@@ -30,11 +30,12 @@ const ITEM_NAMES = [
   'coal', 'iron_ingot', 'gold_ingot', 'redstone',
   'lapis_lazuli', 'diamond', 'netherite_ingot',
 ];
-/* A task is a conversation, and it wears a tool. */
-const TOOL_NAMES = [
-  'diamond_pickaxe', 'iron_pickaxe', 'golden_pickaxe',
-  'diamond_axe', 'iron_shovel', 'diamond_sword',
-];
+/* A task is a conversation, and it wears a tool. Every material and every kind
+   gets used once across the list, so two rows never show the same tool until
+   the whole set has gone by: 7 materials × 6 kinds = 42. */
+const TOOL_MATERIALS = ['wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite'];
+const TOOL_KINDS = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'spear'];
+const TOOL_NAMES = TOOL_MATERIALS.flatMap((m) => TOOL_KINDS.map((k) => m + '_' + k));
 /* `--public` forces the hand-drawn art: that is the shape the published bundle
    is committed in, so no Mojang texture data ever lands in the repository. */
 const PUBLIC = process.argv.includes('--public');
@@ -65,6 +66,10 @@ const block = [
   '    const ITEMS = {',
   ...ITEMS.map((name) => '      ' + name + ': "data:image/png;base64,' + b64('assets/items/' + name + '.png') + '",'),
   '    };',
+  '',
+  '',
+  '    /** Every kind of tool in every material, inlined like the ores. */',
+  '    const TOOL_NAMES = ' + JSON.stringify(TOOL_NAMES) + ';',
   '',
   '    const TOOLS = {',
   ...TOOLS.map((name) => '      ' + name + ': "data:image/png;base64,' + b64('assets/items/' + name + '.png') + '",'),
