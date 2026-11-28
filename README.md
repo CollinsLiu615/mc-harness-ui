@@ -22,6 +22,15 @@
 | --- | --- |
 | ![Conversation](docs/app-chat.png) | ![Reasoning effort](docs/app-model-menu.png) |
 
+## Trailer (73s, 60fps)
+
+[`mc-harness-ui-promo-v2.mp4`](https://github.com/CollinsLiu615/mc-harness-ui/releases/latest) ·
+[13-frame sheet](promo/storyboard-sheet.png)
+
+Every interface frame in it is a screenshot of the running plugin or a screen
+recording of it being used — typing a prompt, watching it think, reading the
+answer. [promo/README.md](promo/README.md) lists what is real and how to re-render.
+
 ## Install
 
 ```bash
