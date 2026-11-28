@@ -1,0 +1,60 @@
+{
+  "dpr": 2,
+  "viewport": { "width": 1440, "height": 900 },
+  "files": {
+    "hero": {
+      "file": "hero.png",
+      "px": [2880, 1800],
+      "note": "深色新会话页整屏：草方块 + 探索未至之境 + 输入框；底部 HUD 世界 9 / 会话 218 / 运行中 1"
+    },
+    "hero-light": {
+      "file": "hero-light.png",
+      "px": [2880, 1800],
+      "note": "同一屏浅色版：先移除 body[data-ds-dark-theme] 再去掉 body 上的 --dsw-* 内联深色变量（本实例默认已是深色，只删属性会得到半深半浅）"
+    },
+    "session": {
+      "file": "session.png",
+      "px": [2880, 1800],
+      "note": "深色，会话「Fabric 模组移植网易版MC」整屏：真实对话消息 + 「代码块」工具体卡片 1 个（带复制/折叠按钮）+ 右下 HUD 徽章（DEEPSEEK HARNESS SURVIVAL / 世界 9 会话 218 运行中 1 / 十颗心）"
+    },
+    "sidebar": {
+      "file": "sidebar.png",
+      "px": [560, 1742],
+      "cssBox": { "x": 0, "y": 0, "width": 280, "height": 871 },
+      "note": "侧栏展开并滚到列表顶：4 个工作区行（CozyUI+ / 纯音乐 / BenzeneAImodel / DreamDay，下一条被底部账户行裁切）+ 8 条会话行，每条会话行前都有 mc-tool 工具图标"
+    },
+    "hud": {
+      "file": "hud.png",
+      "px": [2880, 58],
+      "cssBox": { "x": 0, "y": 871, "width": 1440, "height": 29 },
+      "note": "底部状态条：草方块 + DEEPSEEK HARNESS + 绿色 SURVIVAL 游戏模式徽章 / 世界 9 会话 218 运行中 1 / 十颗红心"
+    },
+    "composer": {
+      "file": "composer.png",
+      "px": [2320, 312],
+      "cssBox": { "x": 280, "y": 715, "width": 1160, "height": 156 },
+      "note": "会话页输入框整带：本次对话成本行 + 输入区（/ 调用指令 @ 文件或对话）+「+」+ 工作区内修改 + ecnu-max Default + 发送箭头 + hotbar 十颗心 + XP 轨 + EXP 20%"
+    },
+    "menu": {
+      "file": "menu.png",
+      "px": [792, 536],
+      "cssBox": { "x": 890, "y": 632, "width": 396, "height": 268 },
+      "note": "模型菜单展开：模型 ecnu-max / 启用智能体团队协作 开关 / 推理强度 = 一排矿物按钮（煤、金锭、青金石、下界合金锭，最后一个选中）；裁到菜单本体 + 它压住的输入框右下角（含 ecnu-max Default 按钮与发送箭头）"
+    },
+    "toolspin": {
+      "file": "toolspin.png",
+      "px": [560, 64],
+      "cssBox": { "x": 0, "y": 734, "width": 280, "height": 32 },
+      "note": "不是真运行中：截的是展开工作区里最近一条会话行「读取 promo README 前三行总结」(2分钟) 的特写，工具图标是静止的。HUD 当时是 世界 9 会话 220 运行中 0"
+    }
+  },
+  "notes": [
+    "所有图 1440×900 视口 / deviceScaleFactor 2；深色通过 body[data-ds-dark-theme=1] 切换，hero-light 除外。只做了展开工作区、打开会话、点模型菜单，没有发送任何消息。",
+    "实例默认已经是深色（body 上带着 --dsw-* 内联深色变量，且 data-ds-dark-theme=\"\"），所以深色图不需要切；hero-light 是把属性和 --dsw-* 内联变量一起去掉才变回浅色（只删属性会只浅一半：侧栏浅、主区仍黑）。",
+    "hero / hero-light 都是新会话页；工作区下拉显示「默认工作区」（实例记住了上次选择），不是最初的「选择工作区」。",
+    "composer.png 取的是会话页：要求的「选择工作区 / 标准模式」两个下拉只出现在新会话页，和 hotbar 十心 / XP 轨 / EXP 不同屏，无法同镜；本图按「EXP 可读」优先，EXP 20% 清晰。",
+    "截 menu.png 前点的是输入框右侧的模型选择按钮（aria-label「选择模型，当前 ecnu-max，推理等级 Max」），菜单从它上方弹出。",
+    "toolspin 不是真运行中：这个版本侧栏会话行没有运行态标记（行首只有 .mc-tool 图标 span，带 data-world=0..5，没有 spin/running 类），document.getAnimations() 在打开会话后为 0 个动画；唯一抓到过的 mc-hammer 动画是 hero 态那条「新会话」行的一次性入场动画，不是运行指示。所以按约定退到「最近一条会话行」特写并在此注明。",
+    "HUD 里的计数是实时的：几次抓图之间 世界 9 / 会话 217→220 / 运行中 0↔1 会跳（本机有别的会话在跑），各图里的数字以图为准。"
+  ]
+}

@@ -9,3 +9,5 @@ node_modules/
 # DrawAI promo project: rebuilt on demand, not part of the plugin.
 promo/.drawai-motion/
 promo/.drawai-cache/
+promo/promo.drawai.media/
+promo/*.mp4
