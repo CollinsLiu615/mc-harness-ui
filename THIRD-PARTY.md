@@ -1,17 +1,31 @@
 # Third-party notices
 
-| What | Where | Licence |
+| What | Where | Rights |
 | --- | --- | --- |
 | Ark Pixel 12px (CJK + Latin) | `assets/fonts/ark-pixel-12-*.woff2` | SIL Open Font License 1.1 |
 | Press Start 2P | `assets/fonts/press-start-2p.woff2` | SIL Open Font License 1.1 |
-| Item sprites, block marks, hearts, HUD art | `client.js`, `icon.svg` | MIT, drawn for this plugin |
-| Minecraft item textures (optional, local only) | `assets/items/` — git-ignored | Mojang property, **not** redistributed here |
+| Vanilla item textures (49 × 16px) | `assets/items/*.png`, inlined in `client.js` | © Mojang — **not** covered by this project's licence |
+| Everything else — plugin code, chest, block marks, hearts, HUD art | `client.js`, `index.js`, `icon.svg` | CC BY-NC 4.0, this project |
 
-The skin imitates Minecraft's visual grammar — 16px sprites, 2px black edges,
-inset bevels, hard offset shadows, pixel type — but it contains no Minecraft
-code and no Mojang pixel data. Minecraft is a trademark of Mojang Synergies AB;
-this project is not affiliated with or endorsed by Mojang or Microsoft.
+## Minecraft assets
 
-`scripts/extract-items.mjs` copies seven 16×16 item textures out of a Minecraft
-installation **you own** into a git-ignored folder so a local build can use them.
-Nothing it writes is committed, published, or redistributed.
+`assets/items/` holds 49 of the game's own item textures — seven ores and 42 tools — so the
+sidebar shows the items you actually know instead of an imitation. They were read out of a
+Minecraft installation you own, they remain Mojang's property, and this project claims no
+rights over them. **They are not covered by [LICENSE](LICENSE)**, they may not be extracted
+from this package for use in another project, and if you redistribute this package you are
+redistributing Mojang's art along with it.
+
+If that is a problem for your use, run `node build.mjs --public` — that build has the textures
+stripped and substitutes drawn stand-ins, which is the only part of this project that is
+entirely its own work.
+
+The skin imitates Minecraft's visual grammar — 16px sprites, 2px black edges, inset bevels,
+hard offset shadows, pixel type — but it contains no Minecraft code and no game files other
+than those item textures. Minecraft is a trademark of Mojang Synergies AB; this project is not
+affiliated with or endorsed by Mojang or Microsoft.
+
+`scripts/extract-items.mjs` reads item textures out of a Minecraft installation on your own
+machine, using either the launcher's `assets/indexes` + `assets/objects` store or the older
+jar layout, and verifies each file against the sha1 the index names. Run it when the game adds
+new items or when you want a different resource pack's art.

@@ -1,0 +1,307 @@
+{
+  "format": "dsh-drawai",
+  "schemaVersion": 1,
+  "id": "100eb341-e6d4-436f-8463-9833364c8267",
+  "pages": [
+    {
+      "id": "promo",
+      "name": "Promo",
+      "doc": {
+        "version": 2,
+        "meta": {
+          "pinned": false,
+          "pageIndex": 0,
+          "pageCount": 1,
+          "pageNames": [
+            "Promo"
+          ],
+          "layout": "none"
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "MC Harness 宣传片 · 1920×1080 · 40s",
+            "style": "shape=image;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231f1f1f%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.92%22%2F%3E%3Cpath%20d%3D%22M74%2035%20L74%2055%20L94%2045%20Z%22%20fill%3D%22%231f1f1f%22%2F%3E%3C%2Fsvg%3E;",
+            "x": 900,
+            "y": 80,
+            "w": 560,
+            "h": 315,
+            "data": {
+              "drawaiMedia": "1",
+              "drawaiMotion": "1",
+              "motion": {
+                "version": 1,
+                "prompt": "40 秒 1920×1080 的 Minecraft 材质皮肤（dsh-plugin-mc-harness-ui）宣传片，模仿 DeepSeek Harness 官方入驻 B 站那支产品片的结构：先立名字，再用真实界面证明它现在就能用，最后落到一行安装命令。视觉语言完全来自插件本身：32px 网格黑底、2px 纯黑外描边、inset 斜面高光、0 3px 0 硬阴影、Press Start 2P + Ark Pixel 12 像素字、16×16 贴图 pixelated 放大。运动一律 steps() 离散跳格，120BPM 硬切，冲击帧整屏位移 6px。文案见画布分镜表。",
+                "mode": "animation",
+                "width": 1920,
+                "height": 1080,
+                "fps": 30,
+                "duration": 40,
+                "results": [],
+                "project": ".drawai-motion/v2/cfb503e8dd28fff2ab70d642e8b1e3ef48fb8d6c5ec3adda5e46ee4a30d7389d"
+              }
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n2",
+            "label": "01 碎片聚合",
+            "style": "rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;",
+            "x": 40,
+            "y": 520,
+            "w": 240,
+            "h": 150,
+            "data": {
+              "drawaiShotCard": "1",
+              "shotCardId": "fracture",
+              "shotStyleKey": "fracture",
+              "shotCommit": "1266a3ec4831289c4d893d42dd5102723658039a"
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n3",
+            "label": "02 界面点亮",
+            "style": "rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;",
+            "x": 320,
+            "y": 520,
+            "w": 240,
+            "h": 150,
+            "data": {
+              "drawaiShotCard": "1",
+              "shotCardId": "neon-frame-forerun",
+              "shotStyleKey": "neon-frame-forerun",
+              "shotCommit": "1266a3ec4831289c4d893d42dd5102723658039a"
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n4",
+            "label": "03 逐项入场",
+            "style": "rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;",
+            "x": 600,
+            "y": 520,
+            "w": 240,
+            "h": 150,
+            "data": {
+              "drawaiShotCard": "1",
+              "shotCardId": "list-reveal",
+              "shotStyleKey": "list-reveal",
+              "shotCommit": "1266a3ec4831289c4d893d42dd5102723658039a"
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n5",
+            "label": "04 逐个砸落",
+            "style": "rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;",
+            "x": 880,
+            "y": 520,
+            "w": 240,
+            "h": 150,
+            "data": {
+              "drawaiShotCard": "1",
+              "shotCardId": "list-stack-press",
+              "shotStyleKey": "list-stack-press",
+              "shotCommit": "1266a3ec4831289c4d893d42dd5102723658039a"
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n6",
+            "label": "05 环绕卡阵",
+            "style": "rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;",
+            "x": 1160,
+            "y": 520,
+            "w": 240,
+            "h": 150,
+            "data": {
+              "drawaiShotCard": "1",
+              "shotCardId": "orbit-ring-title-open",
+              "shotStyleKey": "orbit-ring-title-open",
+              "shotCommit": "1266a3ec4831289c4d893d42dd5102723658039a"
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n7",
+            "label": "06 图标翻色",
+            "style": "rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;",
+            "x": 1440,
+            "y": 520,
+            "w": 240,
+            "h": 150,
+            "data": {
+              "drawaiShotCard": "1",
+              "shotCardId": "icon-field-colorize",
+              "shotStyleKey": "icon-field-colorize",
+              "shotCommit": "1266a3ec4831289c4d893d42dd5102723658039a"
+            },
+            "layer": "1"
+          },
+          {
+            "id": "n8",
+            "label": "【分镜表】\n| 镜头 | 帧区间 | 镜头卡 | 这一镜要做什么 | 屏幕上出现什么 | 文案 / 声音 |\n| --- | --- | --- | --- | --- | --- |\n| shot-1 | 0–194f | fracture | 从虚无里聚出一个方块世界，第一口就砸出名字 | 纯黑。25 块带电的方块碎片从纵深翻滚飞向中心，逐圈咬合成 5×5 方块墙；一次白闪后墙面塌成粒子飞散，中央只剩像素字 MINECRAFT 与副标 × DeepSeek Harness | 一块方块 / 点亮整个工作台 |\n| shot-2 | 195–389f | neon-frame-forerun | 证明这是真在跑的界面，不是渲染图 | 2px 黑边方框从左缘极速奔入咬合成矩形，框内真实界面截图由暗按行扫描点亮，带 1px 扫描线；四角标依次亮起 126 TOKENS / 0 RADIUS / 2PX EDGE / 42 TOOLS | 不是概念图，是现在就能开的工作台 |\n| shot-3 | 390–584f | list-reveal | 侧栏自己长出来：箱子是工作区，工具是任务 | 深色侧栏面板在左侧长出来，7 个箱子行按 5 帧错峰翻入、落地压弹；右侧 42 把工具以 7×6 网格依次翻入后整片左移让位；右上浮出 HUD：十颗心 + SURVIVAL 徽章 | 箱子装项目，工具认任务 |\n| shot-4 | 585–779f | list-stack-press | 七档推理强度一锤一锤砸在轨道上 | 一条横向轨道，七块矿石从天而降砸落（煤炭→铁→金→红石→青金石→钻石→下界合金），每砸一下整屏抖 6px 并炸出一圈方块冲击波；落满后轨道左推，右侧浮出真实下拉菜单截图与 MAX 高亮 | 推理强度，是矿石的品质 |\n| shot-5 | 780–974f | orbit-ring-title-open | 一整屏真东西围着你转，一句主张压在上面 | 八张真实界面卡沿椭圆公转，远处压暗失焦；中央标题逐字解糊落定，HARNESS 被草绿马克块自左横扫、扫过处反白为墨；副行随后浮出 | 属于你的 HARNESS / 你来定义它的样子 |\n| shot-6 | 975–1199f | icon-field-colorize | 42 件工具从灰变绿，落到安装命令与字标 | 满屏 42 个工具图标灰阶浮现，一道草绿横带自上而下扫过、扫过处全部上色；图标向中心收缩成一个方块字标，安装命令逐字打出，最后收成 MC HARNESS UI + GitHub / npm 两行 | 一行命令，换一张脸 |",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontFamily=monospace;fillColor=none;strokeColor=#c8c2b4;text=1;align=left;verticalAlign=top;",
+            "w": 700,
+            "h": 406,
+            "data": {
+              "drawaiTableEscaped": "1"
+            },
+            "x": 60,
+            "y": 720
+          },
+          {
+            "id": "n9",
+            "label": "【风格】\npage #0B0F0A\ntext #E9E4D4\nmuted #9AA69B\naccent #7BD15C\nborder #0B0F0A\ndisplay \"Press Start 2P\"\nmono \"Ark Pixel 12\"\nmaterials: 32px 网格底纹 / 2px 纯黑外描边 / inset 斜面 / 0 3px 0 硬阴影 / 九宫格缺口边 / 16×16 贴图 pixelated\nmotion: 120BPM 硬切；入场一律 steps() 跳格；冲击帧整屏位移 6px + 色散 2px；相机只推进与横移",
+            "style": "rounded=0;whiteSpace=wrap;html=1;fontSize=12;fontFamily=monospace;fillColor=none;strokeColor=#c8c2b4;text=1;align=left;verticalAlign=top;",
+            "w": 560,
+            "h": 150,
+            "x": 800,
+            "y": 720
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "style": "rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;",
+            "from": "n2",
+            "to": "n1",
+            "points": [
+              {
+                "x": 160,
+                "y": 470
+              },
+              {
+                "x": 1180,
+                "y": 470
+              }
+            ],
+            "layer": "1"
+          },
+          {
+            "id": "e2",
+            "style": "rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;",
+            "from": "n3",
+            "to": "n1",
+            "points": [
+              {
+                "x": 440,
+                "y": 470
+              },
+              {
+                "x": 1180,
+                "y": 470
+              }
+            ],
+            "layer": "1"
+          },
+          {
+            "id": "e3",
+            "style": "rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;",
+            "from": "n4",
+            "to": "n1",
+            "points": [
+              {
+                "x": 720,
+                "y": 470
+              },
+              {
+                "x": 1180,
+                "y": 470
+              }
+            ],
+            "layer": "1"
+          },
+          {
+            "id": "e4",
+            "style": "rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;",
+            "from": "n5",
+            "to": "n1",
+            "points": [
+              {
+                "x": 1000,
+                "y": 470
+              },
+              {
+                "x": 1180,
+                "y": 470
+              }
+            ],
+            "layer": "1"
+          },
+          {
+            "id": "e5",
+            "style": "rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;",
+            "from": "n6",
+            "to": "n1",
+            "points": [
+              {
+                "x": 1280,
+                "y": 470
+              },
+              {
+                "x": 1180,
+                "y": 470
+              }
+            ],
+            "layer": "1"
+          },
+          {
+            "id": "e6",
+            "style": "rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;",
+            "from": "n7",
+            "to": "n1",
+            "points": [
+              {
+                "x": 1560,
+                "y": 470
+              },
+              {
+                "x": 1180,
+                "y": 470
+              }
+            ],
+            "layer": "1"
+          }
+        ],
+        "labels": [],
+        "drawOrder": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5",
+          "e6"
+        ],
+        "layers": [
+          {
+            "id": "1",
+            "name": "",
+            "visible": true,
+            "locked": false
+          }
+        ],
+        "page": {
+          "w": 2200,
+          "h": 1400
+        }
+      },
+      "notes": []
+    }
+  ],
+  "compat": {
+    "drawio": "<mxfile host=\"app.diagrams.net\" modified=\"2026-11-28T03:00:00.000Z\" agent=\"dsh\" version=\"24.7.7\">\n  <diagram id=\"promo\" name=\"Promo\">\n    <mxGraphModel dx=\"1400\" dy=\"900\" grid=\"1\" gridSize=\"10\" guides=\"1\" tooltips=\"1\" connect=\"1\" arrows=\"1\" fold=\"1\" page=\"1\" pageScale=\"1\" pageWidth=\"2200\" pageHeight=\"1400\" math=\"0\" shadow=\"0\">\n      <root>\n        <mxCell id=\"0\" />\n        <mxCell id=\"1\" parent=\"0\" />\n        <object label=\"MC Harness 宣传片 · 1920×1080 · 40s\" drawaiMedia=\"1\" drawaiMotion=\"1\" motion=\"{&quot;version&quot;:1,&quot;prompt&quot;:&quot;&quot;,&quot;mode&quot;:&quot;scene&quot;,&quot;width&quot;:1280,&quot;height&quot;:720,&quot;fps&quot;:30,&quot;duration&quot;:12,&quot;results&quot;:[]}\" id=\"n1\">\n          <mxCell id=\"n1\" style=\"shape=image;imageAspect=0;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2090%22%3E%3Crect%20width%3D%22160%22%20height%3D%2290%22%20fill%3D%22%231f1f1f%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.92%22%2F%3E%3Cpath%20d%3D%22M74%2035%20L74%2055%20L94%2045%20Z%22%20fill%3D%22%231f1f1f%22%2F%3E%3C%2Fsvg%3E;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"900\" y=\"80\" width=\"560\" height=\"315\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <object label=\"01 碎片聚合\" drawaiShotCard=\"1\" shotCardId=\"fracture\" shotStyleKey=\"fracture\" shotCommit=\"1266a3ec4831289c4d893d42dd5102723658039a\" id=\"n2\">\n          <mxCell id=\"n2\" style=\"rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"40\" y=\"520\" width=\"240\" height=\"150\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <object label=\"02 界面点亮\" drawaiShotCard=\"1\" shotCardId=\"neon-frame-forerun\" shotStyleKey=\"neon-frame-forerun\" shotCommit=\"1266a3ec4831289c4d893d42dd5102723658039a\" id=\"n3\">\n          <mxCell id=\"n3\" style=\"rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"320\" y=\"520\" width=\"240\" height=\"150\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <object label=\"03 逐项入场\" drawaiShotCard=\"1\" shotCardId=\"list-reveal\" shotStyleKey=\"list-reveal\" shotCommit=\"1266a3ec4831289c4d893d42dd5102723658039a\" id=\"n4\">\n          <mxCell id=\"n4\" style=\"rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"600\" y=\"520\" width=\"240\" height=\"150\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <object label=\"04 逐个砸落\" drawaiShotCard=\"1\" shotCardId=\"list-stack-press\" shotStyleKey=\"list-stack-press\" shotCommit=\"1266a3ec4831289c4d893d42dd5102723658039a\" id=\"n5\">\n          <mxCell id=\"n5\" style=\"rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"880\" y=\"520\" width=\"240\" height=\"150\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <object label=\"05 环绕卡阵\" drawaiShotCard=\"1\" shotCardId=\"orbit-ring-title-open\" shotStyleKey=\"orbit-ring-title-open\" shotCommit=\"1266a3ec4831289c4d893d42dd5102723658039a\" id=\"n6\">\n          <mxCell id=\"n6\" style=\"rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"1160\" y=\"520\" width=\"240\" height=\"150\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <object label=\"06 图标翻色\" drawaiShotCard=\"1\" shotCardId=\"icon-field-colorize\" shotStyleKey=\"icon-field-colorize\" shotCommit=\"1266a3ec4831289c4d893d42dd5102723658039a\" id=\"n7\">\n          <mxCell id=\"n7\" style=\"rounded=1;arcSize=12;whiteSpace=wrap;fontSize=14;fontColor=#44336b;fillColor=#eeeafa;strokeColor=#9482dc;\" vertex=\"1\" parent=\"1\">\n            <mxGeometry x=\"1440\" y=\"520\" width=\"240\" height=\"150\" as=\"geometry\" />\n          </mxCell>\n        </object>\n        <mxCell id=\"e1\" style=\"rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;\" edge=\"1\" parent=\"1\" source=\"n2\" target=\"n1\">\n          <mxGeometry relative=\"1\" as=\"geometry\">\n          <Array as=\"points\">\n            <mxPoint x=\"160\" y=\"470\" />\n            <mxPoint x=\"1180\" y=\"470\" />\n          </Array>\n        </mxGeometry>\n        </mxCell>\n        <mxCell id=\"e2\" style=\"rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;\" edge=\"1\" parent=\"1\" source=\"n3\" target=\"n1\">\n          <mxGeometry relative=\"1\" as=\"geometry\">\n          <Array as=\"points\">\n            <mxPoint x=\"440\" y=\"470\" />\n            <mxPoint x=\"1180\" y=\"470\" />\n          </Array>\n        </mxGeometry>\n        </mxCell>\n        <mxCell id=\"e3\" style=\"rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;\" edge=\"1\" parent=\"1\" source=\"n4\" target=\"n1\">\n          <mxGeometry relative=\"1\" as=\"geometry\">\n          <Array as=\"points\">\n            <mxPoint x=\"720\" y=\"470\" />\n            <mxPoint x=\"1180\" y=\"470\" />\n          </Array>\n        </mxGeometry>\n        </mxCell>\n        <mxCell id=\"e4\" style=\"rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;\" edge=\"1\" parent=\"1\" source=\"n5\" target=\"n1\">\n          <mxGeometry relative=\"1\" as=\"geometry\">\n          <Array as=\"points\">\n            <mxPoint x=\"1000\" y=\"470\" />\n            <mxPoint x=\"1180\" y=\"470\" />\n          </Array>\n        </mxGeometry>\n        </mxCell>\n        <mxCell id=\"e5\" style=\"rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;\" edge=\"1\" parent=\"1\" source=\"n6\" target=\"n1\">\n          <mxGeometry relative=\"1\" as=\"geometry\">\n          <Array as=\"points\">\n            <mxPoint x=\"1280\" y=\"470\" />\n            <mxPoint x=\"1180\" y=\"470\" />\n          </Array>\n        </mxGeometry>\n        </mxCell>\n        <mxCell id=\"e6\" style=\"rounded=1;html=1;edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;entryX=0.5;entryY=1;endArrow=classic;drawaiRoutingMode=manual;\" edge=\"1\" parent=\"1\" source=\"n7\" target=\"n1\">\n          <mxGeometry relative=\"1\" as=\"geometry\">\n          <Array as=\"points\">\n            <mxPoint x=\"1560\" y=\"470\" />\n            <mxPoint x=\"1180\" y=\"470\" />\n          </Array>\n        </mxGeometry>\n        </mxCell>\n      </root>\n    </mxGraphModel>\n  </diagram>\n</mxfile>\n"
+  },
+  "migration": {
+    "sourcePath": "",
+    "sourceHash": "9d6290711332"
+  }
+}

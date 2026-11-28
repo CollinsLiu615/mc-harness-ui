@@ -30,8 +30,8 @@ NAME=$(node -p "require('./package.json').name")
 NEW=$(npm version patch --no-git-tag-version --silent)
 echo "→ $NAME $NEW"
 
-# 公开形态（手绘图标、零 Mojang 像素）；postpack 会把本地构建还原成真贴图版
-node build.mjs --public
+# 发布形态 = 带原版贴图的构建；npx 和 CI 走的是同一份
+node build.mjs
 node test/smoke.mjs
 
 git add -A
@@ -43,9 +43,3 @@ echo "→ 已推 GitHub: v$NEW"
 
 npm publish --registry=https://registry.npmjs.org
 echo "→ npm: $(npm view "$NAME" version --registry=https://registry.npmjs.org)"
-
-# 本地回到真贴图版，免得下次打开界面看到手绘图
-if [ -d assets/items ] && [ -n "$(ls -A assets/items 2>/dev/null)" ]; then
-  node build.mjs >/dev/null
-  echo "→ 本地已还原为原版贴图构建"
-fi

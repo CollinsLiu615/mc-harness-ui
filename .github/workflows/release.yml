@@ -1,7 +1,7 @@
 name: release
 
-# A tag is the release: build the published form (drawn art, no Mojang pixels),
-# pack it the same way npm would, and attach it to the GitHub release.
+# A tag is the release: build the bundle (item textures included), pack it the
+# same way npm would, and attach it to the GitHub release.
 on:
   push:
     tags: ['v*']
@@ -17,13 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build the public form
-        run: |
-          node build.mjs --public
-          if grep -q 'data:image/png;base64,' client.js; then
-            echo 'client.js carries vanilla textures; refusing to release' >&2
-            exit 1
-          fi
+      - name: Build
+        run: node build.mjs
       # The smoke test renders every decoration through react-dom, and a runner
       # has no DSH profile to borrow it from. Keep it out of the repo.
       - name: React for the smoke test

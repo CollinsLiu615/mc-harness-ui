@@ -36,7 +36,7 @@ const ITEM_NAMES = [
 const TOOL_MATERIALS = ['wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite'];
 const TOOL_KINDS = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'spear'];
 const TOOL_NAMES = TOOL_MATERIALS.flatMap((m) => TOOL_KINDS.map((k) => m + '_' + k));
-/* `--public` forces the hand-drawn art: that is the shape the published bundle
+/* `--public` forces the hand-drawn art, for a build with no Mojang textures;
    is committed in, so no Mojang texture data ever lands in the repository. */
 const PUBLIC = process.argv.includes('--public');
 const present = (name) => !PUBLIC && existsSync(resolve(here, 'assets/items/' + name + '.png'));

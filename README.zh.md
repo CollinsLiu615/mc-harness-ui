@@ -64,8 +64,8 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 
 每个工作区算一件活儿，同一文件夹里的会话共用一件工具，相邻文件夹不重样：
 木 / 石 / 铜 / 铁 / 金 / 钻石 / 下界合金 × 剑 / 斧 / 镐 / 锹 / 锄 / 矛，42 种排着发。
-本地构建用的是游戏自己的物品贴图；发布出去那份是手绘的——六种剪影 × 七套材质配色，
-42 格找不到两张一样的图。
+贴的就是游戏里那 49 张原版 16×16 物品贴图，`image-rendering: pixelated` 放大，
+不糊不描边。
 会话跑起来的时候，那件工具会在物品格里左一下右一下地抡，停一下再抡——
 用的是 `steps()` 离散动画，所以它不会变成平滑旋转，`prefers-reduced-motion` 下不抡。
 
@@ -95,42 +95,32 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 不是写死的装饰。之前官方的圆圈上下文表被藏了，改成 XP 轨上的 `EXP 32%`——
 同一个数字不必在角落再出现一次。
 
-## 换成原版贴图（一条命令）
+## 图标是从哪来的
 
-仓库里带的是手绘图标，一个 Mojang 像素都不含——所以这个仓库、npm 包、GitHub Release
-都能光明正大地公开。你电脑上装了正版 Minecraft，就没必要看我画的：
+`assets/items/` 里是 **49 张原版 16×16 物品贴图**——7 种矿物 + 42 件工具，直接就是游戏里
+的样子，不是照着画的。它们**不是**这个项目的版权，也不在 [LICENSE](LICENSE) 的范围内，
+详见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 
-```bash
-node scripts/extract-items.mjs      # 自己去找游戏，把 49 张物品贴图抽出来并重新构建
-dsh plugin --profile web add link:$(pwd)   # 让 DSH 直接用本地这份构建
-```
-
-脚本会自己找 `~/Library/Application Support/minecraft`、`%APPDATA%\.minecraft`、`~/.minecraft`；
-指哪读哪也行：
+游戏更新了、想出新的贴图，或者你想换成自己材质的资源包版：
 
 ```bash
+node scripts/extract-items.mjs      # 自己去找游戏，抽完自动重新构建
 node scripts/extract-items.mjs ~/Library/Application\ Support/minecraft
 node scripts/extract-items.mjs path/to/client.jar
 node scripts/extract-items.mjs --from 某个装满 png 的目录
 ```
 
+脚本会自己找 `~/Library/Application Support/minecraft`、`%APPDATA\.minecraft`、`~/.minecraft`。
 新版启动器把贴图放在 `assets/objects/` 里、用 `assets/indexes/*.json` 索引，老版本还塞在
 jar 里——两条路都认，读到的文件会先按索引里的 sha1 校验一遍，下坏的跳过不写。
-抽完直接重新构建，重启 DSH 就换成游戏原版的矿石和工具了。
 
-抽不到的不会报错也不会留空：你的版本没有的东西（比如铜制工具、各种长矛，原版本来就没有）
-继续用手绘的那张，所以任何版本都不会开天窗。`assets/items/` 在 `.gitignore` 里，
-只在你本地存在。
+抽不到的不会留空：原版没有的东西（比如铜制工具、各种长矛）自动退回手绘的那张——
+六种剪影 × 七套材质配色，42 格找不到两张一样的图：
 
-> 想留在 npm 那条路上也行：`cd node_modules/dsh-plugin-mc-harness-ui && node scripts/extract-items.mjs`。
-> 但 pnpm 的目录在升级插件时会被清掉，重跑一次就好。
-
-没有正版也无所谓，这就是那 42 张手绘图，六种剪影 × 七套材质配色：
-
-![手绘工具](docs/drawn-tools.png)
+![手绘兜底](docs/drawn-tools.png)
 
 箱子是个例外：Minecraft 的箱子是 3D 实体模型，`textures/entity/chest/normal.png`
-是拆开的六个面，没有 16×16 图标。所以箱子永远是手绘的，只借了原版木色（`#a07020` / `#c08a2e`）。
+是拆开的六个面，没有 16×16 图标。所以箱子是手绘的，只借了原版木色（`#a07020` / `#c08a2e`）。
 
 ## 常见问题
 
@@ -148,7 +138,7 @@ jar 里——两条路都认，读到的文件会先按索引里的 sha1 校验�
 
 ```bash
 node build.mjs          # 把 assets/skin.css 和字体 base64 写进 client.js 的 BUILD 块
-node build.mjs --public # 同上，但强制手绘图标（发布出去的形态）
+node build.mjs --public # 同上，但强制用手绘图标（想发一份不含贴图的构建时）
 node test/smoke.mjs     # 离线自检：用真 React 渲出六个装饰再断言
 scripts/release.sh "这次改了什么"   # bump + 打 tag + 推 GitHub + 发 npm，一条命令
 ```
@@ -161,6 +151,8 @@ scripts/release.sh "这次改了什么"   # bump + 打 tag + 推 GitHub + 发 np
 
 ## 说明
 
-MIT，见 [LICENSE](LICENSE)。Ark Pixel 与 Press Start 2P 是 SIL OFL；
-图形手绘；Minecraft 是 Mojang Synergies AB 的商标，本项目与 Mojang / Microsoft 没有关系。
+代码与手绘图形是 **CC BY-NC 4.0**（署名—非商业性使用），见 [LICENSE](LICENSE)；
+`assets/items/` 里的原版物品贴图归 Mojang 所有，不在这个协议范围内。
+Ark Pixel 与 Press Start 2P 是 SIL OFL。Minecraft 是 Mojang Synergies AB 的商标，
+本项目与 Mojang / Microsoft 没有关系。
 第三方素材的全部细节见 [THIRD-PARTY.md](THIRD-PARTY.md)。

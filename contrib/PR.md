@@ -41,10 +41,10 @@ Adds **mc-harness-ui**, a Minecraft material skin for the DSH Web client.
   strip, per-session blocks, composer hotbar, ore-shaped reasoning levels), and a
   status-bar game-mode badge read from the session's permission preset
   (read-only → SPECTATOR, workspace-write → SURVIVAL, full-access → CREATIVE).
-- No Mojang assets are redistributed: the seven ore icons are hand-drawn; a
-  git-ignored extractor (`scripts/extract-items.mjs`) can swap in vanilla item
-  textures from a local copy of the game for personal builds.
-- MIT, tests: `node test/smoke.mjs` (renders every decoration with the real React).
+- The game's 49 item textures ship in `assets/items/` for fidelity; they remain
+  Mojang's property and sit outside the project licence. `node build.mjs --public`
+  builds the drawn-stand-in variant instead.
+- CC BY-NC 4.0 (Mojang textures carved out), tests: `node test/smoke.mjs` (renders every decoration with the real React).
 ```
 
 ## 建仓库后要记得

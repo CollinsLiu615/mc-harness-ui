@@ -2,6 +2,10 @@ node_modules/
 .DS_Store
 *.log
 
-# Vanilla item textures extracted from a local Minecraft install. Optional,
-# local only, and never redistributed: the plugin falls back to hand-drawn art.
-assets/items/
+# The vanilla item textures in assets/items/ are Mojang property and are shipped
+# as-is for the plugin to look right; they are not covered by this project's
+# licence. See THIRD-PARTY.md.
+
+# DrawAI promo project: rebuilt on demand, not part of the plugin.
+promo/.drawai-motion/
+promo/.drawai-cache/

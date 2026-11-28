@@ -68,9 +68,9 @@ On top of that layer, six places get something:
 
 Each workspace counts as one piece of work: sessions inside a folder share one tool, and
 neighbouring folders never repeat it — wood / stone / copper / iron / gold / diamond / netherite
-× sword / axe / pickaxe / shovel / hoe / spear, 42 of them dealt in order. The local build
-uses the game's own item textures; the published bundle draws all 42 from six hand-drawn
-silhouettes and seven material palettes, so no two rows share a picture. While a session runs,
+× sword / axe / pickaxe / shovel / hoe / spear, 42 of them dealt in order. The icons are the
+game's own 49 items at 16×16, blown up with `image-rendering: pixelated` — no redrawing, no
+outline pass. While a session runs,
 its tool swings left, swings right, pauses, swings again — a discrete `steps()` animation, so it
 never turns into a smooth spin, and nothing swings under `prefers-reduced-motion`.
 
@@ -101,45 +101,35 @@ Unreadable means hidden. Never invent a value.
 snapshots, not decoration. The stock circular context meter is hidden, and that same figure
 appears once, as `EXP 32%` on the XP track — there is no reason to show it twice.
 
-## Swap in the game's own textures (one command)
+## Where the icons come from
 
-The repository ships hand-drawn icons and contains zero Mojang pixels — that is why the repo,
-the npm package and every GitHub release can be public. If you own Minecraft there is no reason
-to look at my drawing:
+`assets/items/` holds **49 vanilla 16×16 item textures** — seven ores and 42 tools, exactly as
+the game shows them, not redrawn. They are **not** this project's property and are **not**
+covered by [LICENSE](LICENSE); see [THIRD-PARTY.md](THIRD-PARTY.md).
 
-```bash
-node scripts/extract-items.mjs            # finds the game, pulls 49 item textures, rebuilds
-dsh plugin --profile web add link:$(pwd)  # point DSH at this local build
-```
-
-It looks in `~/Library/Application Support/minecraft`, `%APPDATA%\.minecraft` and `~/.minecraft`
-on its own; you can also aim it:
+When the game adds items, or you want your own resource pack's art in there:
 
 ```bash
+node scripts/extract-items.mjs      # finds the game, pulls the textures, rebuilds
 node scripts/extract-items.mjs ~/Library/Application\ Support/minecraft
 node scripts/extract-items.mjs path/to/client.jar
 node scripts/extract-items.mjs --from some/folder/of/pngs
 ```
 
-Modern launchers keep textures in `assets/objects/` described by `assets/indexes/*.json`, older
-versions still carry them inside the jar — both paths are handled, and every file read from the
-object store is checked against the sha1 the index names, so a half-finished download is skipped
-instead of baked in. It rebuilds on the spot: restart DSH and the ores and tools are vanilla.
+It looks in `~/Library/Application Support/minecraft`, `%APPDATA%\.minecraft` and `~/.minecraft`
+on its own. Modern launchers keep textures in `assets/objects/` described by
+`assets/indexes/*.json`, older versions still carry them inside the jar — both paths are handled,
+and every file read from the object store is checked against the sha1 the index names, so a
+half-finished download is skipped instead of baked in.
 
-Nothing your version lacks breaks: names it does not ship (copper tools and spears were never in
-the game) keep their drawn icon, so no version opens a hole. `assets/items/` is git-ignored and
-only exists on your machine.
+Nothing opens a hole: names vanilla never had (copper tools, spears) fall back to a drawn icon —
+six silhouettes × seven material palettes, no two of the 42 alike:
 
-> Staying on the npm install works too: `cd node_modules/dsh-plugin-mc-harness-ui && node
-> scripts/extract-items.mjs`. pnpm wipes that directory when the plugin upgrades — rerun it.
-
-No copy of the game? Then this is what you get — six silhouettes × seven material palettes:
-
-![Hand-drawn tools](docs/drawn-tools.png)
+![Drawn fallbacks](docs/drawn-tools.png)
 
 The chest is the exception: a Minecraft chest is a 3D block model, and
 `textures/entity/chest/normal.png` holds six unfolded faces rather than a 16×16 icon. So the
-chest stays hand-drawn and only borrows the vanilla wood colours (`#a07020` / `#c08a2e`).
+chest is hand-drawn and only borrows the vanilla wood colours (`#a07020` / `#c08a2e`).
 
 ## FAQ
 
@@ -160,7 +150,7 @@ edges vanish, nothing crashes. Follow the new hashes and it comes back.
 
 ```bash
 node build.mjs          # inline assets/skin.css and the base64 fonts into the BUILD block of client.js
-node build.mjs --public # same, but force the hand-drawn icons (the shape that gets published)
+node build.mjs --public # same, but force the drawn icons (for a build without the textures)
 node test/smoke.mjs     # offline self-check: render the six decorations with real React and assert
 scripts/release.sh "what changed"   # bump + tag + push + publish, in one command
 ```
@@ -175,6 +165,8 @@ Deeper notes on the design, where each token comes from and the traps along the 
 
 ## Credits
 
-MIT, see [LICENSE](LICENSE). Ark Pixel and Press Start 2P are SIL OFL; all graphics are drawn by
-hand; Minecraft is a trademark of Mojang Synergies AB, and this project is not affiliated with
-Mojang or Microsoft. Every third-party detail is in [THIRD-PARTY.md](THIRD-PARTY.md).
+Code and drawn graphics are **CC BY-NC 4.0** (Attribution-NonCommercial), see
+[LICENSE](LICENSE). The vanilla item textures in `assets/items/` belong to Mojang and are outside
+that licence. Ark Pixel and Press Start 2P are SIL OFL. Minecraft is a trademark of Mojang
+Synergies AB, and this project is not affiliated with Mojang or Microsoft. Every third-party
+detail is in [THIRD-PARTY.md](THIRD-PARTY.md).
