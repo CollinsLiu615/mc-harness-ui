@@ -20,14 +20,13 @@
 | --- | --- |
 | ![对话](docs/app-chat.png) | ![推理强度](docs/app-model-menu.png) |
 
-## 宣传片（73 秒 / 60fps）
+## 宣传片（76 秒 / 60fps）
 
-[`mc-harness-ui-promo-v2.mp4`](https://github.com/CollinsLiu615/mc-harness-ui/releases/latest) ·
-[13 帧接触表](promo/storyboard-sheet.png)
+[接触表](promo/storyboard-sheet.png) · [怎么做的](promo/README.md)
 
-片子里出现的每一屏界面，要么是跑着的插件的截图，要么是它被使用时的真录屏 ——
-真的敲了一句话、真的看着它想、真的读回回答。[promo/README.md](promo/README.md)
-写了哪些是真的、怎么重渲。
+2.5 秒工作室片头 + 13 个镜头。片子里出现的每一屏界面，要么是跑着的插件的截图，
+要么是它被使用时的真录屏 —— 真的敲了一句话、真的看着它想、真的读回回答。
+mp4 本身在本地渲染、不进仓库（56 MB），`promo/README.md` 里是完整命令。
 
 ## 装一下
 
