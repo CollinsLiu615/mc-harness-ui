@@ -95,28 +95,42 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 不是写死的装饰。之前官方的圆圈上下文表被藏了，改成 XP 轨上的 `EXP 32%`——
 同一个数字不必在角落再出现一次。
 
-## 原版贴图（可选）
+## 换成原版贴图（一条命令）
 
-仓库里带的是手绘图标，一个 Mojang 像素都不含，所以敢公开。
-你自己的电脑上装了正版 Minecraft 的话，可以换成原版 16×16 物品贴图：
+仓库里带的是手绘图标，一个 Mojang 像素都不含——所以这个仓库、npm 包、GitHub Release
+都能光明正大地公开。你电脑上装了正版 Minecraft，就没必要看我画的：
 
 ```bash
-node scripts/extract-items.mjs   # 自动找 .minecraft；也接受 jar 或目录路径
-node build.mjs                   # 把矿物和工具贴图内联进 client.js
+node scripts/extract-items.mjs      # 自己去找游戏，把 49 张物品贴图抽出来并重新构建
+dsh plugin --profile web add link:$(pwd)   # 让 DSH 直接用本地这份构建
 ```
 
-`assets/items/` 在 `.gitignore` 里，只在你本地构建时存在。细节见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+脚本会自己找 `~/Library/Application Support/minecraft`、`%APPDATA%\.minecraft`、`~/.minecraft`；
+指哪读哪也行：
 
-> **npm 上那份是手绘图**：从 npm 装的版本不含任何 Mojang 像素，侧栏的矿物和工具是手绘的
-> 16×16 图标：
->
-> ![手绘工具](docs/drawn-tools.png)
->
-> 想换成原版贴图，克隆仓库跑上面两条命令再
-> `dsh plugin --profile web add link:<仓库路径>` 即可。
+```bash
+node scripts/extract-items.mjs ~/Library/Application\ Support/minecraft
+node scripts/extract-items.mjs path/to/client.jar
+node scripts/extract-items.mjs --from 某个装满 png 的目录
+```
+
+新版启动器把贴图放在 `assets/objects/` 里、用 `assets/indexes/*.json` 索引，老版本还塞在
+jar 里——两条路都认，读到的文件会先按索引里的 sha1 校验一遍，下坏的跳过不写。
+抽完直接重新构建，重启 DSH 就换成游戏原版的矿石和工具了。
+
+抽不到的不会报错也不会留空：你的版本没有的东西（比如铜制工具、各种长矛，原版本来就没有）
+继续用手绘的那张，所以任何版本都不会开天窗。`assets/items/` 在 `.gitignore` 里，
+只在你本地存在。
+
+> 想留在 npm 那条路上也行：`cd node_modules/dsh-plugin-mc-harness-ui && node scripts/extract-items.mjs`。
+> 但 pnpm 的目录在升级插件时会被清掉，重跑一次就好。
+
+没有正版也无所谓，这就是那 42 张手绘图，六种剪影 × 七套材质配色：
+
+![手绘工具](docs/drawn-tools.png)
 
 箱子是个例外：Minecraft 的箱子是 3D 实体模型，`textures/entity/chest/normal.png`
-是拆开的六个面，没有 16×16 图标。所以箱子是手绘的，只借了原版木色（`#a07020` / `#c08a2e`）。
+是拆开的六个面，没有 16×16 图标。所以箱子永远是手绘的，只借了原版木色（`#a07020` / `#c08a2e`）。
 
 ## 常见问题
 

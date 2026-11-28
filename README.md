@@ -101,30 +101,45 @@ Unreadable means hidden. Never invent a value.
 snapshots, not decoration. The stock circular context meter is hidden, and that same figure
 appears once, as `EXP 32%` on the XP track — there is no reason to show it twice.
 
-## Vanilla textures (optional)
+## Swap in the game's own textures (one command)
 
-The repository ships hand-drawn icons and contains zero Mojang pixels, which is why it can be
-public. If you own Minecraft, you can swap in the real 16×16 item textures:
+The repository ships hand-drawn icons and contains zero Mojang pixels — that is why the repo,
+the npm package and every GitHub release can be public. If you own Minecraft there is no reason
+to look at my drawing:
 
 ```bash
-node scripts/extract-items.mjs   # finds .minecraft on its own; a jar or a directory also works
-node build.mjs                   # inlines the ore and tool textures into client.js
+node scripts/extract-items.mjs            # finds the game, pulls 49 item textures, rebuilds
+dsh plugin --profile web add link:$(pwd)  # point DSH at this local build
 ```
 
-`assets/items/` is git-ignored and only exists in a local build. Details in
-[THIRD-PARTY.md](THIRD-PARTY.md).
+It looks in `~/Library/Application Support/minecraft`, `%APPDATA%\.minecraft` and `~/.minecraft`
+on its own; you can also aim it:
 
-> **The npm build is the drawn one.** The published package contains no Mojang pixels — the ores
-> and tools in the sidebar are hand-drawn 16×16 icons:
->
-> ![Hand-drawn tools](docs/drawn-tools.png)
->
-> To use the real textures, clone the repo, run the two commands above, then
-> `dsh plugin --profile web add link:<repo path>`.
+```bash
+node scripts/extract-items.mjs ~/Library/Application\ Support/minecraft
+node scripts/extract-items.mjs path/to/client.jar
+node scripts/extract-items.mjs --from some/folder/of/pngs
+```
+
+Modern launchers keep textures in `assets/objects/` described by `assets/indexes/*.json`, older
+versions still carry them inside the jar — both paths are handled, and every file read from the
+object store is checked against the sha1 the index names, so a half-finished download is skipped
+instead of baked in. It rebuilds on the spot: restart DSH and the ores and tools are vanilla.
+
+Nothing your version lacks breaks: names it does not ship (copper tools and spears were never in
+the game) keep their drawn icon, so no version opens a hole. `assets/items/` is git-ignored and
+only exists on your machine.
+
+> Staying on the npm install works too: `cd node_modules/dsh-plugin-mc-harness-ui && node
+> scripts/extract-items.mjs`. pnpm wipes that directory when the plugin upgrades — rerun it.
+
+No copy of the game? Then this is what you get — six silhouettes × seven material palettes:
+
+![Hand-drawn tools](docs/drawn-tools.png)
 
 The chest is the exception: a Minecraft chest is a 3D block model, and
 `textures/entity/chest/normal.png` holds six unfolded faces rather than a 16×16 icon. So the
-chest is hand-drawn and only borrows the vanilla wood colours (`#a07020` / `#c08a2e`).
+chest stays hand-drawn and only borrows the vanilla wood colours (`#a07020` / `#c08a2e`).
 
 ## FAQ
 

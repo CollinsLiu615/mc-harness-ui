@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-mc-harness-ui",
-  "version": "0.3.28",
+  "version": "0.3.29",
   "description": "Minecraft material skin for DeepSeek Harness: block-world palette, 2px edges, pixel fonts, a HUD strip and ore-shaped reasoning levels.",
   "type": "module",
   "exports": {
@@ -14,6 +14,8 @@
   "files": [
     "index.js",
     "client.js",
+    "build.mjs",
+    "scripts/*.mjs",
     "cordis.patch.yml",
     "locale/*.json",
     "assets/skin.css",
@@ -61,7 +63,8 @@
     "build": "node build.mjs",
     "build:public": "node build.mjs --public",
     "test": "node test/smoke.mjs",
-    "prepare": "node build.mjs --public",
+    "import-textures": "node scripts/extract-items.mjs",
+    "prepack": "node build.mjs --public",
     "postpack": "node build.mjs"
   },
   "repository": {
