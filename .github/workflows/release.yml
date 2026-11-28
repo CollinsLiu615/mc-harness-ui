@@ -24,7 +24,16 @@ jobs:
             echo 'client.js carries vanilla textures; refusing to release' >&2
             exit 1
           fi
+      # The smoke test renders every decoration through react-dom, and a runner
+      # has no DSH profile to borrow it from. Keep it out of the repo.
+      - name: React for the smoke test
+        run: |
+          mkdir -p /tmp/react && cd /tmp/react
+          npm init -y > /dev/null
+          npm install --silent react@19 react-dom@19
       - run: node test/smoke.mjs
+        env:
+          DSH_REACT_DIR: /tmp/react/node_modules
       - run: npm pack
       - name: Attach the tarball
         env:
