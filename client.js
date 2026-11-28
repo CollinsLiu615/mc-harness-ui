@@ -170,26 +170,130 @@ window.__ModuleLoader__.load({
 
     /* A 3D chest: lighter lid, darker body, iron latch. Used for the workspace
        rows (a project is a place you store things) and for session rows. */
-    /* Fallback tool: a diamond pickaxe drawn out of 16×16 blocks. The local
-       build replaces it with the vanilla item texture. */
-    const PICKAXE = [
-      '................',
-      '..........DDDD..',
-      '.........DhhhhD.',
-      '........DhhhhhD.',
-      '.......DhhhhhhD.',
-      '......DhhDDDhhD.',
-      '.....DhhDDDDhhD.',
-      '....DhhDDDDhhD..',
-      '...DDhhDDDDhhD..',
-      '...DSSSSDDSSD...',
-      '....DSSSDSSD....',
-      '.....DSSSDD.....',
-      '......DSSD......',
-      '.......DD.......',
-      '................',
-      '................',
-    ];
+    /* Fallback tools, drawn out of 16×16 blocks: six silhouettes, one per kind,
+       tinted with the material's palette. The local build swaps them for the
+       vanilla item textures; the published build has nothing but this. */
+    const TOOL_SHAPES = {
+  sword: [
+    '.......DD.......',
+    '.......DD.......',
+    '......DLLD......',
+    '......DLLD......',
+    '......DLLD......',
+    '......DLLD......',
+    '......DLLD......',
+    '......DLLD......',
+    '......DLLD......',
+    '......DLLD......',
+    '....DDDDDDDD....',
+    '....DMMMMMMD....',
+    '....DDDDDDDD....',
+    '.......DSSD.....',
+    '......DDSSDD....',
+    '.......DDDD.....',
+  ],
+  axe: [
+    '........DDDDD...',
+    '.......DMMMMMDD.',
+    '.......DMMMMMMMD',
+    '.......DMLLLMMMD',
+    '........DMLLMMMD',
+    '........DMMMMMD.',
+    '.......DDMMMDD..',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '......DWSSWD....',
+    '.......DDDD.....',
+  ],
+  pickaxe: [
+    '....DDDDDDDDD...',
+    '..DDMMMMMMMMMDD.',
+    '..DMMMMMMMMMMMD.',
+    '..DMMD.....DMMD.',
+    '...DD.......DD..',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '......DWSSWD....',
+    '.......DDDD.....',
+  ],
+  shovel: [
+    '.......DD.......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '....DDDDDDDD....',
+    '...DMLLLLLLMD...',
+    '...DMLLLLLLMD...',
+    '...DMLLLLLLMD...',
+    '....DMLLLLMD....',
+    '.....DMMMMD.....',
+    '......DDDD......',
+    '................',
+    '................',
+  ],
+  hoe: [
+    '.......DDDDDDD..',
+    '......DMMMMMMMD.',
+    '......DMMMMMMMD.',
+    '......DMMDDDDDD.',
+    '.......DD.......',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '.......DSSD.....',
+    '......DWSSWD....',
+    '.......DDDD.....',
+  ],
+  spear: [
+    '.......DD.......',
+    '......DLLD......',
+    '......DLLD......',
+    '.....DLLLLD.....',
+    '.....DLLLLD.....',
+    '......DLLD......',
+    '......DLLD......',
+    '.......DD.......',
+    '......DMMD......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '......DSSD......',
+    '.....DWSSWD.....',
+    '......DDDD......',
+  ],
+    };
+
+    const MATERIAL_PALETTE = {
+      wooden:    { L: '#c09a5e', M: '#9c7a4a', d: '#6f5433' },
+      stone:     { L: '#c2c2c2', M: '#9a9a9a', d: '#6e6e6e' },
+      copper:    { L: '#f6b48d', M: '#e07a4b', d: '#a9552c' },
+      iron:      { L: '#ffffff', M: '#e0e0e6', d: '#a8a8b4' },
+      golden:    { L: '#ffe98a', M: '#f6c445', d: '#c1921d' },
+      diamond:   { L: '#a8f7ef', M: '#3fd9c8', d: '#1c9a99' },
+      netherite: { L: '#a2908b', M: '#6b5b57', d: '#3b302e' },
+    };
+    const TOOL_INK = { D: '#12181e', S: '#8c5b34', W: '#6b4426' };
 
     const CHEST = [
       '................',
@@ -318,11 +422,12 @@ window.__ModuleLoader__.load({
       golden: '#f6c445', diamond: '#3fd9c8', netherite: '#6b5b57',
     };
 
-    /** The hand-drawn pickaxe as a data URI: the published build has no PNGs. */
-    function pickaxeUri(material) {
-      const palette = { D: '#12181e', h: MATERIAL_TINT[material] || '#e8e8ec', S: '#8c5b34' };
+    /** One drawn tool as a data URI: the published build carries no PNGs. */
+    function toolUri(kind, material) {
+      const shape = TOOL_SHAPES[kind] || TOOL_SHAPES.pickaxe;
+      const palette = Object.assign({}, TOOL_INK, MATERIAL_PALETTE[material] || MATERIAL_PALETTE.iron);
       const rects = [];
-      PICKAXE.forEach((row, y) => {
+      shape.forEach((row, y) => {
         let x = 0;
         while (x < row.length) {
           const ch = row[x];
@@ -342,7 +447,10 @@ window.__ModuleLoader__.load({
     /** Art for one tool slot; vanilla textures when present, drawn art otherwise. */
     function toolSrc(name) {
       if (TOOLS[name]) return TOOLS[name];
-      return pickaxeUri(String(name).split('_')[0]);
+      const text = String(name);
+      const cut = text.indexOf('_');
+      if (cut < 0) return toolUri('pickaxe', text);
+      return toolUri(text.slice(cut + 1), text.slice(0, cut));
     }
 
     /* The shipped row swaps this seat for its own status dot while a task runs,

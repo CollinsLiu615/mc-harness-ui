@@ -68,7 +68,9 @@ On top of that layer, six places get something:
 
 Each workspace counts as one piece of work: sessions inside a folder share one tool, and
 neighbouring folders never repeat it — wood / stone / copper / iron / gold / diamond / netherite
-× sword / axe / pickaxe / shovel / hoe / spear, 42 of them dealt in order. While a session runs,
+× sword / axe / pickaxe / shovel / hoe / spear, 42 of them dealt in order. The local build
+uses the game's own item textures; the published bundle draws all 42 from six hand-drawn
+silhouettes and seven material palettes, so no two rows share a picture. While a session runs,
 its tool swings left, swings right, pauses, swings again — a discrete `steps()` animation, so it
 never turns into a smooth spin, and nothing swings under `prefers-reduced-motion`.
 
@@ -113,8 +115,12 @@ node build.mjs                   # inlines the ore and tool textures into client
 [THIRD-PARTY.md](THIRD-PARTY.md).
 
 > **The npm build is the drawn one.** The published package contains no Mojang pixels — the ores
-> and tools in the sidebar are hand-drawn 16×16 icons. To use the real textures, clone the repo,
-> run the two commands above, then `dsh plugin --profile web add link:<repo path>`.
+> and tools in the sidebar are hand-drawn 16×16 icons:
+>
+> ![Hand-drawn tools](docs/drawn-tools.png)
+>
+> To use the real textures, clone the repo, run the two commands above, then
+> `dsh plugin --profile web add link:<repo path>`.
 
 The chest is the exception: a Minecraft chest is a 3D block model, and
 `textures/entity/chest/normal.png` holds six unfolded faces rather than a 16×16 icon. So the
