@@ -1,0 +1,32 @@
+name: release
+
+# A tag is the release: build the published form (drawn art, no Mojang pixels),
+# pack it the same way npm would, and attach it to the GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the public form
+        run: |
+          node build.mjs --public
+          if grep -q 'data:image/png;base64,' client.js; then
+            echo 'client.js carries vanilla textures; refusing to release' >&2
+            exit 1
+          fi
+      - run: node test/smoke.mjs
+      - run: npm pack
+      - name: Attach the tarball
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes dsh-plugin-mc-harness-ui-*.tgz
