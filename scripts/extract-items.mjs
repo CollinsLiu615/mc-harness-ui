@@ -26,7 +26,10 @@ const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ORES = ['coal', 'iron_ingot', 'gold_ingot', 'redstone', 'lapis_lazuli', 'diamond', 'netherite_ingot'];
 const MATERIALS = ['wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite'];
 const KINDS = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'spear'];
-const WANTED = [...ORES, ...MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`))];
+/* The clock a scheduled task wears is an item too (it animates in-game as
+   `clock_00 … clock_63`; the first frame is the one an inventory shows). */
+const CLOCK = ['clock'];
+const WANTED = [...ORES, ...MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`)), ...CLOCK];
 
 const argv = process.argv.slice(2);
 const after = (name) => {

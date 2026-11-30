@@ -72,7 +72,7 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 
 每个工作区算一件活儿，同一文件夹里的会话共用一件工具，相邻文件夹不重样：
 木 / 石 / 铜 / 铁 / 金 / 钻石 / 下界合金 × 剑 / 斧 / 镐 / 锹 / 锄 / 矛，42 种排着发。
-贴的就是游戏里那 49 张原版 16×16 物品贴图，`image-rendering: pixelated` 放大，
+贴的就是游戏里那 50 张原版 16×16 物品贴图，`image-rendering: pixelated` 放大，
 不糊不描边。
 会话跑起来的时候，那件工具会在物品格里左一下右一下地抡，停一下再抡——
 用的是 `steps()` 离散动画，所以它不会变成平滑旋转，`prefers-reduced-motion` 下不抡。
@@ -105,7 +105,7 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 
 ## 图标是从哪来的
 
-`assets/items/` 里是 **49 张原版 16×16 物品贴图**——7 种矿物 + 42 件工具，直接就是游戏里
+`assets/items/` 里是 **50 张原版 16×16 物品贴图**——7 种矿物 + 42 件工具 + 一只钟，直接就是游戏里
 的样子，不是照着画的。它们**不是**这个项目的版权，也不在 [LICENSE](LICENSE) 的范围内，
 详见 [THIRD-PARTY.md](THIRD-PARTY.md)。
 
@@ -140,7 +140,15 @@ jar 里——两条路都认，读到的文件会先按索引里的 sha1 校验�
 
 **升级 DSH 之后某些边框没了？**
 内置组件用 CSS Modules，类名带构建哈希。token、字体、插槽这三层不会失效；
-靠类名的那层（气泡、面板边框）会静默降级——边没了，但不炸。跟到新哈希就好了。
+靠类名的那层（气泡、面板边框）会静默降级——边没了，但不炸。跑一条命令就知道哪些选择器过期了：
+
+```bash
+npm run check
+```
+
+它会列出每个对不上的选择器，并给出当前该用的类名。右侧边栏那几条规则故意不用类名，而是挂在
+`data-sidebar-right-panel` / `data-sidebar-right-open` 上：那条规则失效不会只是「丢一条边」，
+而是把一整块不透明面板重新盖到对话上。
 
 ## 自己改
 

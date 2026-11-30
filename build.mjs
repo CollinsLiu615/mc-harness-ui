@@ -22,14 +22,17 @@ const latin = b64('assets/fonts/ark-pixel-12-latin.woff2');
 const zh = b64('assets/fonts/ark-pixel-12-zh.woff2');
 const press = b64('assets/fonts/press-start-2p.woff2');
 
-/* Optional local upgrade: vanilla 16×16 item sprites extracted from the user's
-   own Minecraft installation (scripts/extract-items.mjs). assets/items/ is
-   git-ignored, so the published bundle carries the hand-drawn sprites instead
-   and no Mojang pixel data is redistributed. */
+/* The game's own 16×16 item sprites, inlined as data URLs. They are Mojang's
+   property, not ours: the project licence does not cover them (THIRD-PARTY.md).
+   `--public` swaps in the hand-drawn set for a build that carries none of it;
+   `scripts/extract-items.mjs` refreshes the real ones from a local install. */
 const ITEM_NAMES = [
   'coal', 'iron_ingot', 'gold_ingot', 'redstone',
   'lapis_lazuli', 'diamond', 'netherite_ingot',
 ];
+/* Not part of the mineral ladder: a scheduled task's row shows the game's
+   clock where a tool would sit, so the clock travels on its own variable. */
+const CLOCK = 'clock';
 /* A task is a conversation, and it wears a tool. Every material and every kind
    gets used once across the list, so two rows never show the same tool until
    the whole set has gone by: 7 materials × 6 kinds = 42. */
@@ -42,6 +45,10 @@ const PUBLIC = process.argv.includes('--public');
 const present = (name) => !PUBLIC && existsSync(resolve(here, 'assets/items/' + name + '.png'));
 const ITEMS = ITEM_NAMES.filter(present);
 const TOOLS = TOOL_NAMES.filter(present);
+const CLOCK_URI = present(CLOCK) ? 'data:image/png;base64,' + b64('assets/items/clock.png') : null;
+/* The sheet declares a drawn clock so a build without the game's art still
+   has one; the real sprite is mounted after it and wins the cascade. */
+const itemCss = CLOCK_URI ? ':root{--mc-clock-src:url("' + CLOCK_URI + '")}' : '';
 
 const fontCss = `@font-face{font-family:"Ark Pixel";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${latin}) format("woff2");unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+2190-21FF,U+25A0-25FF;}
 @font-face{font-family:"Ark Pixel";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${zh}) format("woff2");unicode-range:U+2E80-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;}
@@ -61,6 +68,9 @@ const block = [
   '    const FONT_CSS = ' + JSON.stringify(fontCss) + ';',
   '',
   '    const SKIN_CSS = ' + JSON.stringify(css) + ';',
+  '',
+  '    /** Vanilla overrides for the sheet: keeps the game art out of the CSS file. */',
+  '    const ITEM_CSS = ' + JSON.stringify(itemCss) + ';',
   '',
   '    /** Vanilla item sprites, inlined: the asset route serves images only. */',
   '    const ITEMS = {',
@@ -88,6 +98,7 @@ const block = [
   '      };',
   '      mount(\'mc-skin-fonts\', FONT_CSS);',
   '      mount(\'mc-skin-sheet\', SKIN_CSS);',
+  '      if (ITEM_CSS) mount(\'mc-skin-items\', ITEM_CSS);',
   '      return () => added.forEach((node) => node.remove());',
   '    }',
   ' ',
@@ -99,5 +110,5 @@ writeFileSync(clientPath, next);
 console.log(
   `client.js  ${(next.length / 1024).toFixed(0)} KB  (css ${(css.length / 1024).toFixed(1)} KB, fonts ${(
     (latin.length + zh.length + press.length) / 1024
-  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/${TOOL_NAMES.length})`,
+  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/${TOOL_NAMES.length}, clock ${CLOCK_URI ? 'vanilla' : 'drawn'})`,
 );

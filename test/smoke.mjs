@@ -206,9 +206,11 @@ check(
   'light and dark are different palettes',
 );
 
-check(styleNodes.length === 2, 'two style sheets mounted', `got ${styleNodes.length}`);
+/* the vanilla override sheet only exists in a build that carries the art */
+check(styleNodes.length === 2 || styleNodes.length === 3, 'sheets mounted: fonts, materials (+ overrides)', `got ${styleNodes.length}`);
 check(styleNodes[0]?.id === 'mc-skin-fonts', 'font sheet id', styleNodes[0]?.id);
 check(styleNodes[1]?.id === 'mc-skin-sheet', 'materials sheet id', styleNodes[1]?.id);
+if (styleNodes.length === 3) check(styleNodes[2]?.id === 'mc-skin-items', 'vanilla override sheet id', styleNodes[2]?.id);
 const fontCss = styleNodes[0]?.textContent ?? '';
 const skinCss = styleNodes[1]?.textContent ?? '';
 check((fontCss.match(/@font-face/g) || []).length === 3, 'three @font-face rules');
@@ -393,6 +395,15 @@ check(css.includes(':not(:has(.mc-tool))'), 'running rows paint the tool themsel
 check(css.includes('animation: mc-hammer'), 'the painted tool swings');
 check(css.includes('prefers-reduced-motion'), 'the swing respects reduced motion');
 check(row?.registration?.id === 'mc-skin-row-block', 'row mark registration id', row?.registration?.id);
+
+/* A scheduled task's row keeps the game's clock: the sprite rides in its own
+   variable, the shipped line glyph is dropped, and neither depends on a hash. */
+check(css.includes('--mc-clock-src'), 'the clock has its own variable');
+check(css.includes('[data-icon*="clock"]'), 'the clock row is found by icon name, not by class');
+check(css.includes('background-size: 16px 16px'), 'the clock paints at sprite size');
+const bundle = readFileSync(resolve(here, '..', 'client.js'), 'utf8');
+const inlinedClock = /--mc-clock-src:url\(\\"data:image\/png;base64,/.test(bundle);
+check(inlinedClock || css.includes('data:image/svg+xml'), 'a clock is inlined either way');
 
 /* ── report ──────────────────────────────────────────────────────── */
 const total = pairs.length;

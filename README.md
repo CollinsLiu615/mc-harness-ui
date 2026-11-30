@@ -78,7 +78,7 @@ On top of that layer, six places get something:
 Each workspace counts as one piece of work: sessions inside a folder share one tool, and
 neighbouring folders never repeat it — wood / stone / copper / iron / gold / diamond / netherite
 × sword / axe / pickaxe / shovel / hoe / spear, 42 of them dealt in order. The icons are the
-game's own 49 items at 16×16, blown up with `image-rendering: pixelated` — no redrawing, no
+game's own 50 items at 16×16, blown up with `image-rendering: pixelated` — no redrawing, no
 outline pass. While a session runs,
 its tool swings left, swings right, pauses, swings again — a discrete `steps()` animation, so it
 never turns into a smooth spin, and nothing swings under `prefers-reduced-motion`.
@@ -112,7 +112,7 @@ appears once, as `EXP 32%` on the XP track — there is no reason to show it twi
 
 ## Where the icons come from
 
-`assets/items/` holds **49 vanilla 16×16 item textures** — seven ores and 42 tools, exactly as
+`assets/items/` holds **50 vanilla 16×16 item textures** — seven ores, 42 tools and the clock, exactly as
 the game shows them, not redrawn. They are **not** this project's property and are **not**
 covered by [LICENSE](LICENSE); see [THIRD-PARTY.md](THIRD-PARTY.md).
 
@@ -153,7 +153,16 @@ font stack in `client.js` back to a system stack.
 **After upgrading DSH, some borders disappeared.**
 Built-in components use CSS Modules, and their class names carry a build hash. The token, font
 and slot layers never break; the class-name layer (bubbles, panel borders) degrades silently —
-edges vanish, nothing crashes. Follow the new hashes and it comes back.
+edges vanish, nothing crashes. Run
+
+```bash
+npm run check
+```
+
+and it names every selector that stopped matching, with the current class to use instead. The
+right-hand panel is styled through `data-sidebar-right-panel` / `data-sidebar-right-open` rather
+than a class name on purpose: a rule that silently stops matching there would not drop a border,
+it would paint an opaque panel back over the conversation.
 
 ## Build it yourself
 

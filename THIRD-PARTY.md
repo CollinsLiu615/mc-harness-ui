@@ -4,12 +4,12 @@
 | --- | --- | --- |
 | Ark Pixel 12px (CJK + Latin) | `assets/fonts/ark-pixel-12-*.woff2` | SIL Open Font License 1.1 |
 | Press Start 2P | `assets/fonts/press-start-2p.woff2` | SIL Open Font License 1.1 |
-| Vanilla item textures (49 × 16px) | `assets/items/*.png`, inlined in `client.js` | © Mojang — **not** covered by this project's licence |
+| Vanilla item textures (50 × 16px) | `assets/items/*.png`, inlined in `client.js` | © Mojang — **not** covered by this project's licence |
 | Everything else — plugin code, chest, block marks, hearts, HUD art | `client.js`, `index.js`, `icon.svg` | CC BY-NC 4.0, this project |
 
 ## Minecraft assets
 
-`assets/items/` holds 49 of the game's own item textures — seven ores and 42 tools — so the
+`assets/items/` holds 50 of the game's own item textures — seven ores, 42 tools and the clock — so the
 sidebar shows the items you actually know instead of an imitation. They were read out of a
 Minecraft installation you own, they remain Mojang's property, and this project claims no
 rights over them. **They are not covered by [LICENSE](LICENSE)**, they may not be extracted

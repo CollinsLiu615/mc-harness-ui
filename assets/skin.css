@@ -596,9 +596,7 @@ body:not([data-ds-dark-theme]) {
   background: var(--mc-plate);
 }
 
-._pane_123xe_211,
-._surface_123xe_127,
-._paneBody_123xe_610 {
+._pane_123xe_211 {
   background: var(--mc-panel);
 }
 
@@ -613,19 +611,36 @@ body:not([data-ds-dark-theme]) {
 /* The right-hand panel box stays mounted at its open width even when the
    panel is closed — the app hides its CONTENT (translate + visibility), not
    the box. An opaque surface here therefore painted a dead 648px slab over
-   the conversation. Hide the closed box outright, and only dress the open one. */
-.P3OORG_panel[aria-hidden="true"],
-.P3OORG_panel[hidden] {
+   the conversation. Hide the closed box outright, and only dress the open one.
+
+   These rules deliberately key off the panel's own data attributes instead of
+   module class names. The docking kit's hashes are rebuilt whenever DSH is,
+   and a rule that silently stops matching here does not degrade into "a border
+   is missing" — it puts a solid panel back on top of the conversation. */
+[data-sidebar-right-panel]:not([data-sidebar-right-open]),
+[data-sidebar-right-panel][aria-hidden="true"],
+[data-sidebar-right-panel][hidden],
+[data-sidebar-right-session][aria-hidden="true"] {
+  /* visibility alone left one way for this to go wrong: a descendant that
+     re-declares `visibility: visible` (a plugin, a half-closed state) paints
+     again while the box keeps its open width. The box is taken out of layout
+     instead, so a closed panel cannot paint anything at all — the slide-in is
+     what gets traded away, and a panel that pops is better than a conversation
+     you cannot read. */
+  display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-.P3OORG_panel[data-sidebar-right-open] {
+[data-sidebar-right-panel][data-sidebar-right-open] {
   border-left: 2px solid var(--mc-edge);
   box-shadow: -4px 0 0 rgba(0, 0, 0, 0.45);
 }
 
-.P3OORG_panel[data-sidebar-right-open] ._surface_123xe_127 {
+/* the material of the open panel, scoped so the closed box cannot paint */
+[data-sidebar-right-panel][data-sidebar-right-open] [data-dockkit-surface],
+[data-sidebar-right-panel][data-sidebar-right-open] [class*="_paneBody_"] {
+  background: var(--mc-panel);
   border: 2px solid var(--mc-edge);
   box-shadow: var(--mc-bevel-sm);
 }
@@ -745,6 +760,35 @@ body:not([data-ds-dark-theme]) {
 
 .YDXeBa_sessionRow > span:nth-child(1):not(:has(.mc-tool)) > * {
   display: none !important;
+}
+
+/* ───────────────────── scheduled tasks: the clock ───────────────────── */
+
+/* A scheduled task's row is time-based, not a conversation you opened, so it
+   wears the game's clock where a tool would sit. The shipped line glyph is
+   dropped and the 16×16 sprite paints in the same inventory slot. Keyed on the
+   icon's own `data-icon` name: no build hash involved, so a DSH upgrade cannot
+   quietly leave the line clock showing again.
+   The sprite itself is inlined by build.mjs (it belongs to the game, not to
+   this sheet); this vector is the `--public` fallback for builds that carry no
+   Mojang textures. */
+:root {
+  --mc-clock-src: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226.6%22 fill=%22%2322282b%22 stroke=%22%23f6c445%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M8 3.8V8l3.1 2%22 fill=%22none%22 stroke=%22%23efe7cf%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+}
+
+[data-row-key]:has([data-icon*="clock"]) [data-icon*="clock"] {
+  display: none !important;
+}
+
+[data-row-key]:has([data-icon*="clock"]) .mc-tool,
+[data-row-key]:has([data-icon*="clock"]) > span:nth-child(1):not(:has(.mc-tool)) {
+  background-image: var(--mc-clock-src);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  image-rendering: pixelated;
+  background-color: var(--mc-slot);
+  box-shadow: inset 0 0 0 1px var(--mc-edge), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* BUILD:TOOLRULES */
