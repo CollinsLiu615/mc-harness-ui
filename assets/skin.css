@@ -776,19 +776,31 @@ body:not([data-ds-dark-theme]) {
   --mc-clock-src: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%226.6%22 fill=%22%2322282b%22 stroke=%22%23f6c445%22 stroke-width=%222.2%22/%3E%3Cpath d=%22M8 3.8V8l3.1 2%22 fill=%22none%22 stroke=%22%23efe7cf%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
 }
 
-[data-row-key]:has([data-icon*="clock"]) [data-icon*="clock"] {
-  display: none !important;
-}
-
-[data-row-key]:has([data-icon*="clock"]) .mc-tool,
-[data-row-key]:has([data-icon*="clock"]) > span:nth-child(1):not(:has(.mc-tool)) {
+/* Paint the sprite on the glyph's own box. Hiding the glyph and painting an
+   ancestor meant guessing which wrapper has a box: rows wrap the icon in a
+   `display: contents` slot, so that guess can hit nothing and leave an empty
+   cell. The <svg> is a 16×16 box wherever it sits — keep it, drop its strokes
+   (they are `currentColor`), and put the sprite behind it. */
+[data-icon*="clock"] {
   background-image: var(--mc-clock-src);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 16px 16px;
   image-rendering: pixelated;
-  background-color: var(--mc-slot);
-  box-shadow: inset 0 0 0 1px var(--mc-edge), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: transparent !important;
+}
+
+/* The tool slot hides the shipped leading glyph on rows where no tool was
+   painted — a task row is exactly such a row, so the glyph would be hidden and
+   the sprite would paint into a `display: none` box. Put that wrapper back for
+   the clock rows only. */
+[data-row-key]:has([data-icon*="clock"]) > span:nth-child(1) > * {
+  display: revert !important;
+}
+
+[data-icon*="clock"] :where(use, path, circle, line, polyline, g) {
+  stroke: transparent !important;
+  fill: transparent !important;
 }
 
 /* BUILD:TOOLRULES */
