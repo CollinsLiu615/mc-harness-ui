@@ -401,6 +401,10 @@ check(row?.registration?.id === 'mc-skin-row-block', 'row mark registration id',
 check(css.includes('--mc-clock-src'), 'the clock has its own variable');
 check(css.includes('[data-icon*="clock"]'), 'the clock row is found by icon name, not by class');
 check(css.includes('background-size: 16px 16px'), 'the clock paints at sprite size');
+/* `revert` would hand the wrapper back to the UA as `display: inline`, which
+   gives it a box the app never had and pushes the glyph onto its own line. */
+check(!css.includes('display: revert'), 'the clock wrapper keeps the app\'s layout box');
+check(css.includes('display: contents !important'), 'the wrapper is restored as a slot, not a box');
 const bundle = readFileSync(resolve(here, '..', 'client.js'), 'utf8');
 const inlinedClock = /--mc-clock-src:url\(\\"data:image\/png;base64,/.test(bundle);
 check(inlinedClock || css.includes('data:image/svg+xml'), 'a clock is inlined either way');

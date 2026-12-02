@@ -795,7 +795,11 @@ body:not([data-ds-dark-theme]) {
    the sprite would paint into a `display: none` box. Put that wrapper back for
    the clock rows only. */
 [data-row-key]:has([data-icon*="clock"]) > span:nth-child(1) > * {
-  display: revert !important;
+  /* `revert` hands the wrapper back to the user-agent (`display: inline`), which
+     gives it a box the app never intended and the row reflows. The wrapper is a
+     `display: contents` slot: keep it that way, so only the glyph inside comes
+     back and the row keeps its geometry. */
+  display: contents !important;
 }
 
 [data-icon*="clock"] :where(use, path, circle, line, polyline, g) {
