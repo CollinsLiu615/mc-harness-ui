@@ -231,8 +231,9 @@ check(dicts.length === 1, 'one dictionary registration', `got ${dicts.length}`);
 check(Boolean(dicts[0]?.map?.zh) && Boolean(dicts[0]?.map?.en), 'dictionary carries zh and en');
 
 const seatsByName = new Map(seats.map((s) => [s.seat, s]));
-check(seats.length === 6, 'six slot injections', `${seats.length}`);
-for (const seat of ['sidebar.brand.mark', 'conversation.hero.brand.mark', 'shell.bottom', 'conversation.composer.dock', 'sidebar.session.row.leading']) {
+check(seats.length === 8, 'eight slot injections', `${seats.length}`);
+for (const seat of ['sidebar.brand.mark', 'conversation.hero.brand.mark', 'shell.bottom', 'conversation.composer.dock',
+  'sidebar.session.row.leading', 'conversation.input.model.options', 'conversation.input.dock', 'shell.overlay']) {
   check(seatsByName.has(seat), `injects ${seat}`);
 }
 
@@ -267,6 +268,9 @@ const fakeStatus = {
 for (const seat of seatsByName.values()) {
   /* the ore ladder was exercised against the real directory above */
   if (seat.seat === 'conversation.input.model.options') continue;
+  /* the cost line is empty without a projection and the toast until a Turn
+     settles; both are covered against a real payload below */
+  if (seat.seat === 'shell.overlay' || seat.seat === 'conversation.input.dock') continue;
   const props = seat.seat === 'shell.bottom'
     ? { ...fakeSessions, ...fakeWorkspaces }
     : { sessionId: 's2', ...fakeSessions, ...fakeWorkspaces };
@@ -276,6 +280,91 @@ for (const seat of seatsByName.values()) {
     `renders artwork in ${seat.seat}`);
   check(markup.includes('shape-rendering="crispEdges"') || markup.includes('image-rendering:pixelated')
     || markup.includes('mc-tool'), `pixel crispness in ${seat.seat}`);
+}
+
+/* the cost line reads the projection and paints a price in game art */
+const costSeat = seatsByName.get('conversation.input.dock');
+check(costSeat?.registration?.id === 'mc-skin-cost', 'cost line registration id', costSeat?.registration?.id);
+const costView = {
+  amount: 0.42, currency: 'CNY', peakAmount: 0.31, offpeakAmount: 0.11,
+  models: ['deepseek/deepseek-flash'],
+  inputTokens: 127653, outputTokens: 113397, cacheReadTokens: 15140608, cacheWriteTokens: 0,
+};
+const costMarkup = renderToStaticMarkup(React.createElement(costSeat.Component, {
+  sessionId: 's1',
+  useProjection: (key) => (key === 'sessionCost' ? costView : undefined),
+  useSession: (selector) => selector({ running: false }),
+}));
+check(costMarkup.includes('mc-cost-dock'), 'cost line uses its own frame');
+check(costMarkup.includes('本次对话'), 'cost line names the conversation');
+check(costMarkup.includes('¥0.42'), 'cost line prints the amount', costMarkup.slice(0, 160));
+check(costMarkup.includes('15M') && costMarkup.includes('113k'), 'cost line abbreviates tokens', costMarkup.slice(0, 200));
+check(costMarkup.includes('缓存命中 99.2%'), 'cost tooltip explains the cache');
+check(costMarkup.includes('高峰') && costMarkup.includes('空闲'), 'cost tooltip splits peak and off-peak');
+check(costMarkup.includes('data:image/png') || costMarkup.includes('<svg'), 'cost line wears an item');
+const emptyCost = renderToStaticMarkup(React.createElement(costSeat.Component, {
+  sessionId: 's1',
+  useProjection: () => undefined,
+}));
+check(emptyCost === '', 'no projection, no cost line', emptyCost.slice(0, 40));
+const zeroCost = renderToStaticMarkup(React.createElement(costSeat.Component, {
+  sessionId: 's1',
+  useProjection: () => ({ ...costView, amount: 0, inputTokens: 0, outputTokens: 0, cacheReadTokens: 0 }),
+}));
+check(zeroCost === '', 'a conversation with no usage stays clean', zeroCost.slice(0, 40));
+
+/* the toast: registered in the frame overlay, silent until a Turn settles */
+const toastSeat = seatsByName.get('shell.overlay');
+check(toastSeat?.registration?.id === 'mc-skin-cost-toast', 'cost toast registration id', toastSeat?.registration?.id);
+check(toastSeat?.registration?.order === 50, 'the toast sits late in the overlay');
+const quietToast = renderToStaticMarkup(React.createElement(toastSeat.Component));
+check(quietToast === '', 'the toast draws nothing when idle', quietToast.slice(0, 40));
+
+/* the host half folds usage into money; peak hours are Beijing Mon-Fri */
+const host = await import(resolve(here, '../index.js'));
+check(Array.isArray(host.inject) && host.inject.includes('sessionProjections'), 'host half injects the projection registry');
+const definitions = [];
+host.apply({
+  effect(fn, label) {
+    const disposer = fn();
+    return () => (typeof disposer === 'function' ? disposer() : undefined);
+  },
+  sessionProjections: {
+    register(definition) {
+      definitions.push(definition);
+      return { dispose: async () => {} };
+    },
+  },
+}, undefined);
+check(definitions.length === 1, 'exactly one projection registered', String(definitions.length));
+const unit = definitions[0];
+check(unit?.key === 'sessionCost', 'projection key', unit?.key);
+check(typeof unit?.wire?.view === 'function', 'projection exposes a client view');
+if (unit) {
+  const peak = Date.parse('2026-12-02T02:00:00Z'); /* Wednesday 10:00 in Beijing */
+  const offpeak = Date.parse('2026-12-02T13:00:00Z'); /* Wednesday 21:00 */
+  const route = {
+    type: 'request/header',
+    time: peak,
+    data: { header: { config: { provider: 'deepseek', model: 'deepseek-flash' } } },
+  };
+  const settle = (time, step) => ({
+    type: 'assistant/message',
+    time,
+    data: { turn: 0, step, usage: { inputTokens: 1000000, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 } },
+  });
+  let state = unit.init();
+  state = unit.apply(state, route);
+  state = unit.apply(state, settle(peak, 0));
+  let view = unit.wire.view(state);
+  check(unit.wire.viewSchema.parse(view) !== null, 'the view survives its own schema');
+  check(Math.abs(view.amount - 2) < 1e-9, 'one million peak input tokens cost ¥2', String(view.amount));
+  state = unit.apply(state, settle(offpeak, 1));
+  view = unit.wire.view(state);
+  check(Math.abs(view.amount - 3) < 1e-9, 'off-peak input is half price', String(view.amount));
+  check(view.peakAmount > 0 && view.offpeakAmount > 0, 'the view keeps the two rates apart');
+  check(view.models[0] === 'deepseek/deepseek-flash', 'the view names the route', view.models[0]);
+  check(state.stateVersion === undefined || unit.stateVersion === 2, 'stateVersion stays 2');
 }
 
 /* the status bar must report real numbers, not decoration */

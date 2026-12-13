@@ -762,6 +762,138 @@ body:not([data-ds-dark-theme]) {
   display: none !important;
 }
 
+/* ───────────────────── conversation cost ─────────────────────
+   A line above the composer and an advancement toast in the top right. Both
+   are fed by the Host's `sessionCost` projection; the sheet only paints. */
+
+.mc-cost-dock {
+  display: flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--dsh-composer-side-clearance, 16px) - 2 * var(--dsh-composer-dock-inset, 8px));
+  max-width: calc(var(--dsh-composer-card-max-width, 952px) - 2 * var(--dsh-composer-dock-inset, 8px));
+  margin: 0 auto;
+  padding: 0 3px 2px;
+}
+
+.mc-cost-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 1px 6px 1px 4px;
+  background: var(--mc-slot, rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 0 0 1px var(--mc-edge-soft, rgba(11, 15, 10, 0.5));
+  font: 11px/16px var(--mc-pixel, monospace);
+  color: var(--mc-ink-dim, #9aa69b);
+  cursor: help;
+}
+
+.mc-cost-label { color: var(--mc-ink-dim, #9aa69b); }
+.mc-cost-amount {
+  color: var(--mc-gold, #f6c445);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+.mc-cost-sep { color: var(--mc-ink-dim, #6c7a70); }
+.mc-cost-tokens { color: var(--mc-ink-dim, #8b978d); font-variant-numeric: tabular-nums; }
+
+/* the advancement toast: gold edge, no blur, four steps of motion */
+.mc-cost-toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 30;
+  box-sizing: border-box;
+  width: min(300px, calc(100vw - 32px));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px 10px;
+  border: 2px solid var(--mc-gold, #f6c445);
+  border-radius: 0;
+  background: var(--mc-panel, #101613);
+  color: var(--mc-ink, #e9e4d4);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  animation: mc-cost-toast-in 0.2s steps(4, end);
+}
+
+.mc-cost-toastIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--mc-slot, rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 0 0 1px var(--mc-edge, #0b0f0a), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mc-cost-toastBody { flex: 1; min-width: 0; }
+
+.mc-cost-toastHead { display: flex; align-items: center; gap: 6px; }
+
+.mc-cost-toastTitle {
+  flex: 1;
+  min-width: 0;
+  font: 11px/16px var(--mc-pixel, monospace);
+  color: var(--mc-gold, #f6c445);
+  letter-spacing: 0.02em;
+}
+
+.mc-cost-toastClose {
+  pointer-events: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin: -2px -3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--mc-ink-dim, #9aa69b);
+  font: 13px/1 var(--mc-pixel, monospace);
+  cursor: pointer;
+}
+.mc-cost-toastClose:hover { background: rgba(255, 255, 255, 0.08); color: var(--mc-ink, #e9e4d4); }
+.mc-cost-toastClose:focus-visible { outline: 2px solid var(--mc-gold, #f6c445); outline-offset: 0; }
+
+.mc-cost-toastAmount {
+  font: 18px/24px var(--mc-pixel, monospace);
+  color: var(--mc-ink, #e9e4d4);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.mc-cost-toastDelta {
+  font: 11px/16px var(--mc-pixel, monospace);
+  color: var(--mc-grass, #7bd15c);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-cost-toastHint {
+  font: 11px/16px var(--mc-pixel, monospace);
+  color: var(--mc-ink-dim, #9aa69b);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-cost-toastNote {
+  margin-top: 1px;
+  font: 10px/14px var(--mc-pixel, monospace);
+  color: var(--mc-ink-dim, #6c7a70);
+}
+
+@keyframes mc-cost-toast-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-cost-toast { animation: none; }
+}
+
 /* ───────────────────── scheduled tasks: the clock ───────────────────── */
 
 /* A scheduled task's row is time-based, not a conversation you opened, so it

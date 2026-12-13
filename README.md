@@ -72,6 +72,8 @@ On top of that layer, six places get something:
 | Sidebar session rows | A tool, grouped by folder; **a running task swings its tool left and right** |
 | Under the composer | A hotbar: ten hearts + an XP track + `EXP 32%`, and that track *is* context usage |
 | Model menu | Reasoning effort becomes a row of ores |
+| Above the composer | What this conversation has cost, wearing the game's gold ingot |
+| Top right, after a Turn settles | An advancement-style toast reporting the spend |
 
 ### Every task wears a tool
 
@@ -109,6 +111,47 @@ Unreadable means hidden. Never invent a value.
 `worlds 9 · sessions 199 · running 0` comes from real `useWorkspaces` / `useSessionStatus`
 snapshots, not decoration. The stock circular context meter is hidden, and that same figure
 appears once, as `EXP 32%` on the XP track — there is no reason to show it twice.
+
+### What the conversation cost
+
+A line above the composer reads the session's whole durable log and prices it with the official
+DeepSeek table — `本次对话 ≈ ¥32.03 · 输入 608M · 输出 975k`. Hovering it opens the full
+breakdown: uncached input / cache read / cache write / output, the cache hit rate, the provider and
+model actually used, and the peak / off-peak split. When a Turn settles, a toast in the top right
+repeats the total plus what that Turn added, then leaves after seven seconds.
+
+Prices are DeepSeek's, in CNY per 1M tokens, with **peak hours as Beijing time (UTC+8), Monday to
+Friday, 09:00–12:00 and 14:00–18:00**; off-peak is half price. Cache writes are not a billed
+category. The split is recorded per usage sample at the rate in force when it settled, so a
+session that ran across the boundary is priced correctly rather than re-priced as a whole.
+
+Two things worth knowing:
+
+- A route the table does not know (`subq/…`, a local model) is priced with the flash row, so the
+  number is a rough guess for those. Override it in the profile's `cordis.patch.yml`:
+
+  ```yaml
+  - id: mc-harness-ui
+    config:
+      currency: CNY
+      offPeakFactor: 0.5
+      default: { input: 2, output: 8, cacheRead: 0.04, cacheWrite: 0 }
+      models:
+        'subq/subq-savant-1.4': { input: 0.6, output: 2.4, cacheRead: 0.06, cacheWrite: 0 }
+  ```
+
+- It measures the session's own log (fork-inherited history included) and leaves subagent sessions
+  out. Usage is exactly what the provider reported; only the price table and the peak / off-peak
+  classification are estimates.
+
+This was the author's standalone `@local/dsh-session-cost` plugin; it now ships inside the skin, so
+that one can be turned off (both register the same projection key, so leaving it on is harmless,
+but you would see the line twice):
+
+```bash
+# drop the "@local/dsh-session-cost" entry from ~/.dsh/profiles/web/package.json
+# then restart dsh --profile web
+```
 
 ## Where the icons come from
 

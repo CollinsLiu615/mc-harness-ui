@@ -57,7 +57,7 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 深色像洞穴，浅色像平原。126 个主题 token 全部重写，圆角一律归零，
 阴影换成硬偏移，边框用四角 + 四边拼成带缺口的九宫格——不是 `border`。
 
-在这层底子上，六个位置各放了一样东西：
+在这层底子上，这些位置各放了一样东西：
 
 | 位置 | 是什么 |
 | --- | --- |
@@ -67,6 +67,8 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 | 侧栏会话行 | 一件工具，按文件夹分组；**正在跑的任务会把工具左右抡起来** |
 | 输入框下方 | hotbar：十颗心 + XP 轨 + `EXP 32%`，这条轨道就是上下文占用 |
 | 模型菜单 | 推理强度换成一排矿物 |
+| 输入框上方 | 本次对话花了多少钱，前面是游戏里的金锭 |
+| 右侧上方，一轮结束后 | 一条「成就达成」样式的花费提示 |
 
 ### 任务穿工具
 
@@ -102,6 +104,44 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 `世界 9 · 会话 199 · 运行中 0` 来自真实的 `useWorkspaces` / `useSessionStatus` 快照，
 不是写死的装饰。之前官方的圆圈上下文表被藏了，改成 XP 轨上的 `EXP 32%`——
 同一个数字不必在角落再出现一次。
+
+### 本次对话花了多少
+
+输入框上方那行，读的是整个会话的持久日志，用 DeepSeek 官方价目算出来——
+`本次对话 ≈ ¥32.03 · 输入 608M · 输出 975k`。鼠标停在上面能看到完整拆解：
+未缓存输入 / 缓存读取 / 缓存写入 / 输出、缓存命中率、实际走的提供方与模型，以及高峰 / 空闲两段的价格。
+一轮对话结束，右上角会弹一条提示，报总额和这一轮新增的金额，七秒后自己走。
+
+价格是 DeepSeek 的：每百万 token 多少人民币，**高峰时段按北京时间（UTC+8）周一到周五
+09:00–12:00 与 14:00–18:00**，其余时间半价。缓存写入不计费。
+每一笔用量按它结算那一刻的费率记账，所以跨过时段边界的会话是分段算的，
+而不是整段按一个价重算。
+
+两件值得知道的事：
+
+- 价目表里没有的路由（`subq/…`、本地模型）会按 flash 那一档估，对它们来说这个数只是粗略的。
+  想改就在 profile 的 `cordis.patch.yml` 里覆盖：
+
+  ```yaml
+  - id: mc-harness-ui
+    config:
+      currency: CNY
+      offPeakFactor: 0.5
+      default: { input: 2, output: 8, cacheRead: 0.04, cacheWrite: 0 }
+      models:
+        'subq/subq-savant-1.4': { input: 0.6, output: 2.4, cacheRead: 0.06, cacheWrite: 0 }
+  ```
+
+- 算的是这个会话自己的日志（含 fork 继承的历史），不含子代理会话。
+  用量是提供方报的原始数字，只有价目表和高峰 / 空闲的判定是估算。
+
+这块本来是作者单独的 `@local/dsh-session-cost` 插件，现在并进皮肤里了，
+所以那个可以关掉（两边注册的是同一个 projection key，留着也不会冲突，只是会看到两行）：
+
+```bash
+# 从 ~/.dsh/profiles/web/package.json 的 bundles 里删掉 "@local/dsh-session-cost"
+# 然后重启 dsh --profile web
+```
 
 ## 图标是从哪来的
 

@@ -5,6 +5,6 @@
   "detail.summary": "Turns Harness into a block-world interface: cave and plains palettes, square corners, hard shadows, grass-block marks and a HUD strip.",
   "meta": {
     "title": "Minecraft skin",
-    "description": "Block-world palette, pixel fonts, chests and tools in the sidebar, a HUD status bar whose game mode follows the permission preset, and ore-shaped reasoning levels."
+    "description": "Block-world palette, pixel fonts, chests and tools in the sidebar, a HUD status bar whose game mode follows the permission preset, ore-shaped reasoning levels, and a gold-ingot cost readout above the composer."
   }
 }
