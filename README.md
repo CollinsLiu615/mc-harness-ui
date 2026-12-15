@@ -53,16 +53,16 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 Restart `dsh --profile web` after installing. The skin only covers the Web UI; the terminal
 is untouched.
 
-Requires DSH `0.2.2-rc.3` or newer and Node `>= 20` (declared in `engines`, so an install on an
-unverified host is refused). Tested on `0.2.2-rc.5`.
+Requires DSH `0.3.0-rc.2` or newer and Node `>= 20` (declared in `engines`, so an install on an
+unverified host is refused). Tested on `0.3.0-rc.2`.
 
 ## What shows up in the UI
 
-Dark reads as a cave, light reads as plains. All 126 theme tokens are rewritten, every corner
+Dark reads as a cave, light reads as plains. All 129 theme tokens are rewritten, every corner
 radius is zeroed, shadows become hard offsets, and borders are assembled from four corners plus
 four edges into a notched nine-slice — not a `border`.
 
-On top of that layer, six places get something:
+On top of that layer, a few places get something:
 
 | Where | What |
 | --- | --- |
@@ -74,13 +74,14 @@ On top of that layer, six places get something:
 | Model menu | Reasoning effort becomes a row of ores |
 | Above the composer | What this conversation has cost, wearing the game's gold ingot |
 | Top right, after a Turn settles | An advancement-style toast reporting the spend |
+| Every icon in the chrome | A line glyph becomes a game item: new session a book and quill, search a spyglass, thinking an amethyst shard, a command a pickaxe |
 
 ### Every task wears a tool
 
 Each workspace counts as one piece of work: sessions inside a folder share one tool, and
 neighbouring folders never repeat it — wood / stone / copper / iron / gold / diamond / netherite
 × sword / axe / pickaxe / shovel / hoe / spear, 42 of them dealt in order. The icons are the
-game's own 50 items at 16×16, blown up with `image-rendering: pixelated` — no redrawing, no
+game's own item textures at 16×16, blown up with `image-rendering: pixelated` — no redrawing, no
 outline pass. While a session runs,
 its tool swings left, swings right, pauses, swings again — a discrete `steps()` animation, so it
 never turns into a smooth spin, and nothing swings under `prefers-reduced-motion`.
@@ -155,9 +156,16 @@ but you would see the line twice):
 
 ## Where the icons come from
 
-`assets/items/` holds **50 vanilla 16×16 item textures** — seven ores, 42 tools and the clock, exactly as
-the game shows them, not redrawn. They are **not** this project's property and are **not**
-covered by [LICENSE](LICENSE); see [THIRD-PARTY.md](THIRD-PARTY.md).
+`assets/items/` holds **82 vanilla 16×16 item textures** — seven ores, 42 tools, the clock and 32
+glyph items (new session, search, thinking, running a command, and so on) — exactly as the game
+shows them, not redrawn. They are **not** this project's property and are **not** covered by
+[LICENSE](LICENSE); see [THIRD-PARTY.md](THIRD-PARTY.md).
+
+For the interface's own glyphs the hook is the icon's `data-icon` name (`dsw-icon-new-chat-…`,
+`dsw-icon-search-…`), never a build hash: each mapped family is repainted as its item and the line
+art underneath is hidden. One item can serve several related glyphs. `node build.mjs --public`
+drops that layer together with the art, so a build without the textures keeps DSH's line icons
+instead of painting empty squares.
 
 When the game adds items, or you want your own resource pack's art in there:
 
@@ -186,7 +194,7 @@ chest is hand-drawn and only borrows the vanilla wood colours (`#a07020` / `#c08
 ## FAQ
 
 **Will this break my UI?**
-No. It does three things: override theme tokens, register six slots, register a dictionary.
+No. It does three things: override theme tokens, register seven slots, register a dictionary.
 Disable or uninstall it and everything is back to normal.
 
 **Why does text on buttons look a little soft?**
@@ -207,12 +215,17 @@ right-hand panel is styled through `data-sidebar-right-panel` / `data-sidebar-ri
 than a class name on purpose: a rule that silently stops matching there would not drop a border,
 it would paint an opaque panel back over the conversation.
 
+Since 0.3.0 the app also injects each plugin's CSS modules after the skin sheet, and same-
+specificity rules lost to whichever arrived last. The skin now watches `<head>` and re-appends
+its two sheets at the end whenever another one lands, so its rules stay on top. That is a
+cascade fix, not a hash fix — `npm run check` is still how you find a renamed class.
+
 ## Build it yourself
 
 ```bash
 node build.mjs          # inline assets/skin.css and the base64 fonts into the BUILD block of client.js
 node build.mjs --public # same, but force the drawn icons (for a build without the textures)
-node test/smoke.mjs     # offline self-check: render the six decorations with real React and assert
+node test/smoke.mjs     # offline self-check: render every decoration with real React and assert
 scripts/release.sh "what changed"   # bump + tag + push + publish, in one command
 ```
 

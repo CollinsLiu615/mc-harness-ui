@@ -1,14 +1,14 @@
 [
   {
     "src": "docs/app-hero.png",
-    "title": "New session: grass brand mark, chests for projects, a tool per task"
+    "title": "New session: grass brand mark, the book-and-quill new session button, a tool per task"
   },
   {
     "src": "docs/app-chat.png",
-    "title": "Conversation: wooden bubbles, stone tool cards, hearts and the EXP context track"
+    "title": "Conversation: markdown, file cards, the item action row, the cost line and the EXP context track"
   },
   {
     "src": "docs/app-model-menu.png",
-    "title": "Reasoning effort read as ore quality"
+    "title": "Reasoning effort read as ore quality, inside the 0.3.0 model menu"
   }
 ]

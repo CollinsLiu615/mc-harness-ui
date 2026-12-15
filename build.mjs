@@ -48,7 +48,71 @@ const TOOLS = TOOL_NAMES.filter(present);
 const CLOCK_URI = present(CLOCK) ? 'data:image/png;base64,' + b64('assets/items/clock.png') : null;
 /* The sheet declares a drawn clock so a build without the game's art still
    has one; the real sprite is mounted after it and wins the cascade. */
-const itemCss = CLOCK_URI ? ':root{--mc-clock-src:url("' + CLOCK_URI + '")}' : '';
+const clockCss = CLOCK_URI ? ':root{--mc-clock-src:url("' + CLOCK_URI + '")}' : '';
+
+/* The rest of the interface's glyphs: DSH draws its icons as line art through
+   the `dsw-icon-*` sprite, and that name — not a build hash — is the hook.
+   Each glyph named here is swapped for a game item that says the same thing
+   (a book for a new session, a spyglass for search, a pickaxe for a command).
+   One item may serve several related glyphs. The rules are generated instead
+   of living in skin.css so that `--public` can drop them together with the
+   art: a rule whose sprite is missing would hide the glyph and paint nothing. */
+const ICON_MAP = {
+  'agent-preset': 'experience_bottle',
+  'agents': 'sniffer_egg',
+  'api': 'iron_pickaxe',
+  'apps-add': 'bundle',
+  'archive': 'hopper',
+  'unarchive': 'hopper',
+  'branch': 'bamboo',
+  'browse': 'book',
+  'checklist': 'knowledge_book',
+  'code': 'repeater',
+  'context-injection': 'ender_pearl',
+  'copy': 'paper',
+  'cordis-plugin': 'repeater',
+  'data': 'echo_shard',
+  'database': 'emerald',
+  'deliver-doc': 'written_book',
+  'dislike': 'rotten_flesh',
+  'edit': 'feather',
+  'gauge': 'rabbit_foot',
+  'globe': 'filled_map',
+  'goal': 'ender_eye',
+  'like': 'golden_apple',
+  'link': 'string',
+  'mail-read': 'paper',
+  'mail-unread': 'paper',
+  'new-chat': 'writable_book',
+  'paperclip': 'name_tag',
+  'pin': 'lead',
+  'plan': 'map',
+  'plugin': 'redstone',
+  'plugin-pinwheel': 'redstone',
+  'project-add': 'chest_minecart',
+  'queue': 'minecart',
+  'search': 'spyglass',
+  'settings': 'comparator',
+  'skill': 'enchanted_book',
+  'sliders-two': 'comparator',
+  'sparkle': 'nether_star',
+  'terminal': 'iron_pickaxe',
+  'think': 'amethyst_shard',
+  'trash': 'lava_bucket',
+};
+const ICON_PAIRS = Object.entries(ICON_MAP)
+  .filter(([, item]) => present(item))
+  .map(([base, item]) => [base, 'data:image/png;base64,' + b64('assets/items/' + item + '.png')]);
+const iconCss = ICON_PAIRS.length === 0 ? '' : [
+  ':root{' + ICON_PAIRS.map(([base, uri]) => '--mc-ic-' + base + ':url("' + uri + '")').join(';') + '}',
+  ICON_PAIRS.map(([base]) => '[data-icon^="dsw-icon-' + base + '-"]{background-image:var(--mc-ic-' + base + ')}').join('\n'),
+  ICON_PAIRS.map(([base]) => '[data-icon^="dsw-icon-' + base + '-"]').join(',')
+    + '{background-repeat:no-repeat;background-position:center;background-size:16px 16px;'
+    + 'image-rendering:pixelated;color:transparent!important;width:16px!important;height:16px!important;flex:none}',
+  ICON_PAIRS.map(([base]) => '[data-icon^="dsw-icon-' + base + '-"] :where(use,path,circle,rect,line,polyline,g)').join(',')
+    + '{stroke:transparent!important;fill:transparent!important}',
+].join('\n');
+const itemCss = clockCss + iconCss;
 
 const fontCss = `@font-face{font-family:"Ark Pixel";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${latin}) format("woff2");unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+2190-21FF,U+25A0-25FF;}
 @font-face{font-family:"Ark Pixel";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${zh}) format("woff2");unicode-range:U+2E80-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;}
@@ -99,7 +163,33 @@ const block = [
   '      mount(\'mc-skin-fonts\', FONT_CSS);',
   '      mount(\'mc-skin-sheet\', SKIN_CSS);',
   '      if (ITEM_CSS) mount(\'mc-skin-items\', ITEM_CSS);',
-  '      return () => added.forEach((node) => node.remove());',
+  '',
+  '      /* DSH 0.3 loads a client module\'s CSS when the module mounts — after',
+  '         this sheet. An equal-specificity rule in a later sheet wins, so the',
+  '         module skins below would silently fall back to the stock look. Keep',
+  '         the materials sheets last in <head> as those sheets arrive. */',
+  '      const sheet = document.getElementById(\'mc-skin-sheet\');',
+  '      const items = ITEM_CSS ? document.getElementById(\'mc-skin-items\') : null;',
+  '      const keepLast = () => {',
+  '        const head = document.head;',
+  '        if (!sheet || sheet.parentNode !== head) return;',
+  '        const itemsThere = items && items.parentNode === head;',
+  '        if (head.lastElementChild === (itemsThere ? items : sheet)) return;',
+  '        head.appendChild(sheet);',
+  '        if (itemsThere) head.appendChild(items);',
+  '      };',
+  '      let order = null;',
+  '      try {',
+  '        order = new MutationObserver(keepLast);',
+  '        order.observe(document.head, { childList: true });',
+  '        keepLast();',
+  '      } catch (error) {',
+  '        /* no live DOM to observe (the smoke test); the sheets above are still mounted */',
+  '      }',
+  '      return () => {',
+  '        if (order) order.disconnect();',
+  '        added.forEach((node) => node.remove());',
+  '      };',
   '    }',
   ' ',
   END,
@@ -110,5 +200,5 @@ writeFileSync(clientPath, next);
 console.log(
   `client.js  ${(next.length / 1024).toFixed(0)} KB  (css ${(css.length / 1024).toFixed(1)} KB, fonts ${(
     (latin.length + zh.length + press.length) / 1024
-  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/${TOOL_NAMES.length}, clock ${CLOCK_URI ? 'vanilla' : 'drawn'})`,
+  ).toFixed(0)} KB base64, vanilla items ${ITEMS.length}/7, tools ${TOOLS.length}/${TOOL_NAMES.length}, clock ${CLOCK_URI ? 'vanilla' : 'drawn'}, icons ${ICON_PAIRS.length}/${Object.keys(ICON_MAP).length})`,
 );

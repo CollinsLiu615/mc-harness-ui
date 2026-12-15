@@ -49,12 +49,12 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 
 装完重启 `dsh --profile web`。皮肤只覆盖 Web，终端那边不受影响。
 
-要求：DSH `0.2.2-rc.3` 及以上、Node `>= 20`（写在 `engines` 里，不满足的宿主机装不进来；
-在 `0.2.2-rc.5` 上验证）。
+要求：DSH `0.3.0-rc.2` 及以上、Node `>= 20`（写在 `engines` 里，不满足的宿主机装不进来；
+在 `0.3.0-rc.2` 上验证）。
 
 ## 界面里多出来什么
 
-深色像洞穴，浅色像平原。126 个主题 token 全部重写，圆角一律归零，
+深色像洞穴，浅色像平原。129 个主题 token 全部重写，圆角一律归零，
 阴影换成硬偏移，边框用四角 + 四边拼成带缺口的九宫格——不是 `border`。
 
 在这层底子上，这些位置各放了一样东西：
@@ -69,12 +69,13 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 | 模型菜单 | 推理强度换成一排矿物 |
 | 输入框上方 | 本次对话花了多少钱，前面是游戏里的金锭 |
 | 右侧上方，一轮结束后 | 一条「成就达成」样式的花费提示 |
+| 界面里的图标 | 线条图标换成物品：新会话是书与笔、搜索是望远镜、思考是紫水晶碎片、执行命令是镐 |
 
 ### 任务穿工具
 
 每个工作区算一件活儿，同一文件夹里的会话共用一件工具，相邻文件夹不重样：
 木 / 石 / 铜 / 铁 / 金 / 钻石 / 下界合金 × 剑 / 斧 / 镐 / 锹 / 锄 / 矛，42 种排着发。
-贴的就是游戏里那 50 张原版 16×16 物品贴图，`image-rendering: pixelated` 放大，
+贴的就是游戏里原版的 16×16 物品贴图，`image-rendering: pixelated` 放大，
 不糊不描边。
 会话跑起来的时候，那件工具会在物品格里左一下右一下地抡，停一下再抡——
 用的是 `steps()` 离散动画，所以它不会变成平滑旋转，`prefers-reduced-motion` 下不抡。
@@ -145,9 +146,13 @@ dsh plugin --profile web remove dsh-plugin-mc-harness-ui
 
 ## 图标是从哪来的
 
-`assets/items/` 里是 **50 张原版 16×16 物品贴图**——7 种矿物 + 42 件工具 + 一只钟，直接就是游戏里
-的样子，不是照着画的。它们**不是**这个项目的版权，也不在 [LICENSE](LICENSE) 的范围内，
-详见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+`assets/items/` 里是 **82 张原版 16×16 物品贴图**——7 种矿物 + 42 件工具 + 一只钟 + 32 张图标物品
+（新会话、搜索、思考、执行命令……），直接就是游戏里的样子，不是照着画的。它们**不是**这个项目的
+版权，也不在 [LICENSE](LICENSE) 的范围内，详见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+
+界面自己的图标挂在 `data-icon` 名上（`dsw-icon-new-chat-…`、`dsw-icon-search-…`），不靠构建哈希：
+每一族换成对应物品，底下的线条图隐掉，一件物品可以顶几族。`node build.mjs --public` 会把这一层
+连同贴图一起去掉，没有贴图的构建仍然显示 DSH 的线条图标，不会画出一堆空方块。
 
 游戏更新了、想出新的贴图，或者你想换成自己材质的资源包版：
 
@@ -173,7 +178,7 @@ jar 里——两条路都认，读到的文件会先按索引里的 sha1 校验�
 ## 常见问题
 
 **会不会把我的界面搞坏？**
-不会。它只做三件事：覆盖主题 token、注册六个插槽、注册字典。禁用或卸载就回到原样。
+不会。它只做三件事：覆盖主题 token、注册七个插槽、注册字典。禁用或卸载就回到原样。
 
 **为什么按钮上的字有点糊？**
 像素字体原生就是 12px，正文 14px 时是放大显示。介意的话把 `client.js` 里的字体栈换回系统栈。
@@ -190,12 +195,16 @@ npm run check
 `data-sidebar-right-panel` / `data-sidebar-right-open` 上：那条规则失效不会只是「丢一条边」，
 而是把一整块不透明面板重新盖到对话上。
 
+从 0.3.0 起，应用还会在每个插件的 CSS modules 加载之后才注入，同优先级的规则谁后到谁赢。
+现在皮肤会盯着 `<head>`，一有新样式表就把自己的两张表重新挪到末尾，规则始终压在最后。
+这只是层叠顺序的修补，不是哈希的修补——类名换了还是靠 `npm run check` 找出来。
+
 ## 自己改
 
 ```bash
 node build.mjs          # 把 assets/skin.css 和字体 base64 写进 client.js 的 BUILD 块
 node build.mjs --public # 同上，但强制用手绘图标（想发一份不含贴图的构建时）
-node test/smoke.mjs     # 离线自检：用真 React 渲出六个装饰再断言
+node test/smoke.mjs     # 离线自检：用真 React 渲出每个装饰再断言
 scripts/release.sh "这次改了什么"   # bump + 打 tag + 推 GitHub + 发 npm，一条命令
 ```
 

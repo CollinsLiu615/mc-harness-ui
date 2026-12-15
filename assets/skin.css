@@ -127,7 +127,7 @@ body:not([data-ds-dark-theme]) {
   color: var(--mc-ink);
 }
 
-._key_38b9q_1 {
+.i0VJLG_key {
   border: 1px solid var(--mc-edge-soft);
   background: var(--mc-slot);
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
@@ -171,10 +171,6 @@ body:not([data-ds-dark-theme]) {
 .hHd-Xa_panelGlyph {
   color: var(--mc-grass);
   filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.4));
-}
-
-.hHd-Xa_panelUnpin {
-  opacity: 0.4;
 }
 
 .hHd-Xa_footArea {
@@ -316,6 +312,7 @@ body:not([data-ds-dark-theme]) {
 
 .uV2eYG_add {
   border: 2px solid var(--mc-edge);
+  border-radius: 0;
   background: var(--mc-slot);
   box-shadow: var(--mc-bevel-sm);
   color: var(--mc-ink);
@@ -430,7 +427,7 @@ body:not([data-ds-dark-theme]) {
 /* 4px dither, the texture every surface in the world shares */
 .hHd-Xa_root,
 .wSkVaW_body,
-._pane_123xe_211 {
+.RifKSG_pane {
   background-image:
     repeating-linear-gradient(0deg, var(--mc-grid) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(90deg, var(--mc-grid) 0 1px, transparent 1px 4px);
@@ -442,11 +439,47 @@ body:not([data-ds-dark-theme]) {
   gap: 18px;
 }
 
+/* "the conversation starts here" — a plate, not a pill */
+.EvIC1a_older button {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm);
+  font-family: var(--mc-pixel);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--mc-ink-dim);
+}
+
+.EvIC1a_older button:disabled {
+  opacity: 1;
+  color: var(--mc-ink-dim);
+}
+
+/* the back-to-bottom control is a hotbar button too */
+.EvIC1a_toBottom {
+  border: 2px solid var(--mc-edge);
+  border-radius: 0;
+  background: var(--mc-plate);
+  box-shadow: var(--mc-bevel-sm), var(--mc-hard);
+  color: var(--mc-ink);
+}
+
+.EvIC1a_toBottom:hover {
+  background: var(--mc-plate-2);
+  color: var(--mc-grass);
+}
+
+.EvIC1a_toBottom:active {
+  transform: translateY(2px);
+  box-shadow: var(--mc-bevel-sm);
+}
+
 .Sixlwa_userStack {
   align-items: flex-end;
 }
 
-._bubble_1sgyj_1 {
+.ve6bba_bubble {
   border: 2px solid var(--mc-edge);
   border-radius: 0;
   background:
@@ -458,7 +491,7 @@ body:not([data-ds-dark-theme]) {
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
 }
 
-._bubble_1sgyj_1 * {
+.ve6bba_bubble * {
   color: #fdf6e3;
 }
 
@@ -474,24 +507,24 @@ body:not([data-ds-dark-theme]) {
 
 /* tool cards */
 
-._root_l4nv8_9 {
+.rElYBq_root {
   border: 2px solid var(--mc-edge);
   border-radius: 0;
   background: var(--mc-plate);
   box-shadow: var(--mc-bevel-sm), 0 2px 0 rgba(0, 0, 0, 0.35);
 }
 
-._header_l4nv8_16 {
+.rElYBq_header {
   background: var(--mc-slot);
 }
 
-._title_l4nv8_104 {
+.rElYBq_title {
   font-family: var(--mc-pixel);
   font-size: 11px;
   letter-spacing: 0.02em;
 }
 
-._iconIdle_l4nv8_80 {
+.rElYBq_iconIdle {
   color: var(--mc-grass);
 }
 
@@ -531,42 +564,36 @@ body:not([data-ds-dark-theme]) {
   letter-spacing: 0.02em;
 }
 
-._text_1rdzk_17 {
-  font-family: var(--mc-pixel);
-  font-size: 11px;
-}
-
 .O_Ebla_activityIcon {
   color: var(--mc-grass);
 }
 
 /* markdown */
 
-._markdown_13jw0_5,
-._markdown_1wejo_28 {
+.G5Nw3G_markdown {
   line-height: 1.75;
 }
 
-._markdown_13jw0_5 h1,
-._markdown_13jw0_5 h2,
-._markdown_13jw0_5 h3 {
+.G5Nw3G_markdown h1,
+.G5Nw3G_markdown h2,
+.G5Nw3G_markdown h3 {
   font-family: var(--mc-pixel);
   letter-spacing: 0.03em;
 }
 
-._markdown_13jw0_5 code {
+.G5Nw3G_markdown code {
   border: 1px solid var(--mc-edge-soft);
   background: var(--mc-slot);
 }
 
-._markdown_13jw0_5 pre {
+.G5Nw3G_markdown pre {
   border: 2px solid var(--mc-edge);
   border-radius: 0;
   background: var(--mc-plate);
   box-shadow: var(--mc-bevel-sm);
 }
 
-._markdown_13jw0_5 blockquote {
+.G5Nw3G_markdown blockquote {
   border-left: 3px solid var(--mc-grass);
   background: var(--mc-slot);
 }
@@ -591,12 +618,12 @@ body:not([data-ds-dark-theme]) {
 
 /* ───────────────────────── tabs / right bar ───────────────────────── */
 
-._tabStrip_123xe_239 {
+.RifKSG_tabStrip {
   border-bottom: 2px solid var(--mc-edge);
   background: var(--mc-plate);
 }
 
-._pane_123xe_211 {
+.RifKSG_pane {
   background: var(--mc-panel);
 }
 
@@ -661,8 +688,8 @@ body:not([data-ds-dark-theme]) {
   font-family: var(--mc-pixel);
 }
 
-/* portal menus hang off a `_exits_` container */
-._exits_1sy3u_1 > * {
+/* menus that escape the pane hang off the document portal */
+[data-document-portal] > * {
   border: 2px solid var(--mc-edge);
   border-radius: 0;
   background: var(--mc-plate);

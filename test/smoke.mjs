@@ -220,7 +220,7 @@ for (const face of ['ark-pixel-12-latin.woff2', 'ark-pixel-12-zh.woff2', 'press-
   check(existsSync(resolve(here, '../assets/fonts', face)), `declared face ships: ${face}`);
 }
 check(skinCss.includes('--mc-edge'), 'materials sheet defines the edge colour');
-check(skinCss.includes('_bubble_1sgyj_1'), 'materials sheet reaches the user bubble');
+check(skinCss.includes('ve6bba_bubble'), 'materials sheet reaches the user bubble');
 check(skinCss.includes('body[data-ds-dark-theme]'), 'materials sheet keys off the dark-mode attribute');
 check(skinCss.length > 8000, 'materials sheet is the real one', `${skinCss.length} bytes`);
 check(layer.overrides['--dsw-font-family'].dark.includes('Ark Pixel'), 'body text uses the pixel face');
@@ -431,7 +431,10 @@ if (ore?.registration?.inject) {
   check((markup.match(/image-rendering:pixelated/g) || []).length === 4, 'items are rendered without smoothing');
   check((markup.match(/aria-pressed="true"/g) || []).length === 1, 'exactly one level is active');
   check(markup.indexOf('aria-label="推理强度"') !== -1, 'ore ladder is labelled for assistive tech');
-  check(markup.indexOf('推理强度 红石 中') !== -1, 'ore ladder names the current level');
+  /* label and value are stacked so the row fits 0.3.0's narrower menu */
+  check(markup.indexOf('>推理强度<') !== -1, 'ore ladder carries its label');
+  check(markup.indexOf('红石 中') !== -1, 'ore ladder names the current level');
+  check(markup.indexOf('flex-wrap:wrap') !== -1, 'the ore row wraps rather than clipping a rung');
   check((markup.match(/=4/g) || []).length >= 0, 'levels map by meaning');
   /* meaning beats position: a four-rung ladder still tops out at netherite */
   directoryState = { ...directoryState, current: { provider: 'ecnu', model: 'ecnu-max', reasoningEffort: 'max' },
@@ -497,6 +500,22 @@ check(css.includes('display: contents !important'), 'the wrapper is restored as 
 const bundle = readFileSync(resolve(here, '..', 'client.js'), 'utf8');
 const inlinedClock = /--mc-clock-src:url\(\\"data:image\/png;base64,/.test(bundle);
 check(inlinedClock || css.includes('data:image/svg+xml'), 'a clock is inlined either way');
+
+/* The rest of the interface's glyphs are items as well. They hang off the
+   sprite's `data-icon` name, never a build hash, so a DSH upgrade cannot leave
+   the line art showing. `--public` drops the layer instead of hiding glyphs. */
+const inlinedIcons = (bundle.match(/--mc-ic-[a-z-]+:url\(\\"data:image\/png;base64,/g) || []).length;
+check(inlinedIcons === 0 || inlinedIcons >= 30, 'the interface glyphs ride in the bundle');
+if (inlinedIcons) {
+  check(bundle.includes('[data-icon^=\\"dsw-icon-new-chat-\\"]'), 'new sessions wear a book by icon name');
+  check(bundle.includes('[data-icon^=\\"dsw-icon-search-\\"]'), 'search wears its item by icon name');
+  check(bundle.includes('[data-icon^=\\"dsw-icon-think-\\"]'), 'thinking wears its item by icon name');
+  check(bundle.includes('stroke:transparent!important'), 'the line glyph is painted over, not left beside');
+}
+/* 0.3.0 paints menus through a material layer; both tokens must be set or the
+   frosted glass comes back over the plate. */
+check(bundle.includes('--dsw-menu-surface-fill'), 'menus take the plate colour');
+check(bundle.includes('--dsw-menu-backdrop-filter'), 'menus do not blur what is behind them');
 
 /* ── report ──────────────────────────────────────────────────────── */
 const total = pairs.length;

@@ -29,7 +29,21 @@ const KINDS = ['sword', 'axe', 'pickaxe', 'shovel', 'hoe', 'spear'];
 /* The clock a scheduled task wears is an item too (it animates in-game as
    `clock_00 … clock_63`; the first frame is the one an inventory shows). */
 const CLOCK = ['clock'];
-const WANTED = [...ORES, ...MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`)), ...CLOCK];
+/* The interface's own glyphs are items as well — new session, search, thinking,
+   running a command. build.mjs maps each `data-icon` name to one of these. */
+const UI_ICONS = [
+  'amethyst_shard', 'bamboo', 'book', 'bundle', 'chest_minecart', 'comparator', 'echo_shard',
+  'emerald', 'enchanted_book', 'ender_eye', 'ender_pearl', 'experience_bottle', 'feather',
+  'filled_map', 'golden_apple', 'hopper', 'knowledge_book', 'lava_bucket', 'lead', 'map',
+  'minecart', 'name_tag', 'nether_star', 'paper', 'rabbit_foot', 'repeater', 'rotten_flesh',
+  'sniffer_egg', 'spyglass', 'string', 'writable_book', 'written_book',
+];
+const WANTED = [
+  ...ORES,
+  ...MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`)),
+  ...CLOCK,
+  ...UI_ICONS,
+];
 
 const argv = process.argv.slice(2);
 const after = (name) => {
