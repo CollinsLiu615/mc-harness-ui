@@ -22,14 +22,15 @@
 | --- | --- |
 | ![Conversation](docs/app-chat.png) | ![Reasoning effort](docs/app-model-menu.png) |
 
-## Trailer (76s, 60fps)
+## Trailer (87s, 30fps)
 
 [Contact sheet](promo/storyboard-sheet.png) · [how it was made](promo/README.md)
 
-A 2.5s studio sting, then 13 shots. Every interface frame in it is a screenshot
-of the running plugin or a screen recording of it being used — typing a prompt,
-watching it think, reading the answer. The mp4 itself is rendered locally and
-not stored in this repo (56 MB); `promo/README.md` has the exact commands.
+A 2.5s studio sting, a two-beat title, 12 numbered shots and a finale — 15 shots in all.
+Every interface frame is a screenshot of the running plugin or a screen recording of it
+being used: typing a prompt, watching it think, reading the answer. The mp4 itself is
+rendered locally and not stored in this repo (about 40 MB); the music slot is left for
+the publisher, and `promo/README.md` has the BGM spec, rebuild commands and full shot list.
 
 ## Install
 
