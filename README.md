@@ -29,8 +29,9 @@
 A 2.5s studio sting, a two-beat title, 12 numbered shots and a finale — 15 shots in all.
 Every interface frame is a screenshot of the running plugin or a screen recording of it
 being used: typing a prompt, watching it think, reading the answer. The mp4 itself is
-rendered locally and not stored in this repo (about 40 MB); the music slot is left for
-the publisher, and `promo/README.md` has the BGM spec, rebuild commands and full shot list.
+rendered locally and not stored in this repo (about 42 MB), scored wall to wall by
+*Pixel Launch — Warm Symphonic Electronic*; `promo/README.md` has the sound notes,
+rebuild commands and full shot list.
 
 ## Install
 
@@ -157,9 +158,9 @@ but you would see the line twice):
 
 ## Where the icons come from
 
-`assets/items/` holds **82 vanilla 16×16 item textures** — seven ores, 42 tools, the clock and 32
-glyph items (new session, search, thinking, running a command, and so on) — exactly as the game
-shows them, not redrawn. They are **not** this project's property and are **not** covered by
+`assets/items/` holds **117 vanilla 16×16 item textures** — seven ores, 42 tools, the clock and 67
+glyph items (new session, search, thinking, running a command, folders, panels, and so on) —
+exactly as the game shows them, not redrawn. They are **not** this project's property and are **not** covered by
 [LICENSE](LICENSE); see [THIRD-PARTY.md](THIRD-PARTY.md).
 
 For the interface's own glyphs the hook is the icon's `data-icon` name (`dsw-icon-new-chat-…`,

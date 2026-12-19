@@ -492,7 +492,7 @@ check(row?.registration?.id === 'mc-skin-row-block', 'row mark registration id',
    variable, the shipped line glyph is dropped, and neither depends on a hash. */
 check(css.includes('--mc-clock-src'), 'the clock has its own variable');
 check(css.includes('[data-icon*="clock"]'), 'the clock row is found by icon name, not by class');
-check(css.includes('background-size: 16px 16px'), 'the clock paints at sprite size');
+check(css.includes('background-size: contain'), 'the clock fits whatever box the glyph gets');
 /* `revert` would hand the wrapper back to the UA as `display: inline`, which
    gives it a box the app never had and pushes the glyph onto its own line. */
 check(!css.includes('display: revert'), 'the clock wrapper keeps the app\'s layout box');

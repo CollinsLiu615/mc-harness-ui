@@ -944,7 +944,9 @@ body:not([data-ds-dark-theme]) {
   background-image: var(--mc-clock-src);
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 16px 16px;
+  /* the glyph's box is 16px in most rows but 14px in the task list: contain
+     fits the sprite to either instead of cropping it */
+  background-size: contain;
   image-rendering: pixelated;
   color: transparent !important;
 }

@@ -32,17 +32,26 @@ const CLOCK = ['clock'];
 /* The interface's own glyphs are items as well — new session, search, thinking,
    running a command. build.mjs maps each `data-icon` name to one of these. */
 const UI_ICONS = [
-  'amethyst_shard', 'bamboo', 'book', 'bundle', 'chest_minecart', 'comparator', 'echo_shard',
-  'emerald', 'enchanted_book', 'ender_eye', 'ender_pearl', 'experience_bottle', 'feather',
-  'filled_map', 'golden_apple', 'hopper', 'knowledge_book', 'lava_bucket', 'lead', 'map',
-  'minecart', 'name_tag', 'nether_star', 'paper', 'rabbit_foot', 'repeater', 'rotten_flesh',
-  'sniffer_egg', 'spyglass', 'string', 'writable_book', 'written_book',
+  'amethyst_shard', 'apple', 'arrow', 'bamboo', 'barrier', 'bell', 'blaze_powder', 'bone',
+  'book', 'breeze_rod', 'brewing_stand', 'brush', 'bundle', 'cauldron', 'charcoal',
+  'chest_minecart', 'clock', 'comparator', 'cookie', 'echo_shard', 'emerald', 'enchanted_book',
+  'ender_eye', 'ender_pearl', 'experience_bottle', 'feather', 'filled_map', 'firework_rocket',
+  'glass_bottle', 'glowstone_dust', 'golden_apple', 'gunpowder', 'honey_bottle', 'hopper',
+  'iron_door', 'iron_pickaxe', 'item_frame', 'knowledge_book', 'lantern', 'lava_bucket', 'lead',
+  'leather', 'map', 'minecart', 'music_disc_13', 'name_tag', 'nether_star', 'netherite_ingot',
+  'oak_door', 'painting', 'paper', 'phantom_membrane', 'rabbit_foot', 'redstone', 'repeater',
+  'rotten_flesh', 'shears', 'slime_ball', 'sniffer_egg', 'spectral_arrow', 'spyglass', 'stick',
+  'string', 'sugar', 'trial_key', 'turtle_scute', 'water_bucket', 'wheat', 'wind_charge',
+  'writable_book', 'written_book'
 ];
+/* one entry per name: an interface glyph may reuse an ore or a tool */
 const WANTED = [
-  ...ORES,
-  ...MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`)),
-  ...CLOCK,
-  ...UI_ICONS,
+  ...new Set([
+    ...ORES,
+    ...MATERIALS.flatMap((m) => KINDS.map((k) => `${m}_${k}`)),
+    ...CLOCK,
+    ...UI_ICONS,
+  ]),
 ];
 
 const argv = process.argv.slice(2);
